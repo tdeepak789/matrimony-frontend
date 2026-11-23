@@ -1,1 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+// Material 3 theme: red (kumkum) primary, amber (gold) tertiary; light and dark follow the OS setting.
+html {
+  color-scheme: light dark;
+  @include mat.theme(
+    (
+      color: (
+        theme-type: color-scheme,
+        primary: mat.$red-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: (
+        plain-family: 'Poppins, system-ui, sans-serif',
+        brand-family: 'Cormorant Garamond, Georgia, serif',
+      ),
+      density: -1,
+    )
+  );
+}
+
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --brand-accent: #b3122b;
+  --brand-gold: #e8a317;
+  --ok: #2f6b3a;
+  --bad: #9b1b1b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-accent: #f0768a;
+    --brand-gold: #e8a317;
+    --ok: #9ad9a2;
+    --bad: #f3a3a3;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--mat-sys-background);
+  color: var(--mat-sys-on-background);
+  font-family: var(--mat-sys-body-large-font, 'Poppins', system-ui, sans-serif);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

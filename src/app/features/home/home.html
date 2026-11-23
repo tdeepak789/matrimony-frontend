@@ -1,0 +1,22 @@
+<section class="hero">
+  <p class="eyebrow">Shubh Vivah</p>
+  <h1>Where families begin a lifelong promise</h1>
+  <p class="lead">
+    The production rewrite is under way. Sign-in, profiles and discovery arrive slice by slice.
+  </p>
+
+  <div class="status" role="status" aria-live="polite">
+    @switch (state().kind) {
+      @case ('checking') {
+        <mat-icon>hourglass_empty</mat-icon> Checking the server…
+      }
+      @case ('up') {
+        <mat-icon class="ok">check_circle</mat-icon> Server reachable
+      }
+      @case ('down') {
+        <mat-icon class="bad">error</mat-icon> Cannot reach the server
+      }
+    }
+    <button mat-stroked-button type="button" (click)="check()">Check again</button>
+  </div>
+</section>

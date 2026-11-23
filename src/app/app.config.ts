@@ -1,14 +1,21 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
-
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { authInterceptor } from './auth.interceptor';
+import { ApiConfiguration } from './api/api-configuration';
+import { RuntimeConfigService } from './core/runtime-config';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-     
-     provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes)
-    , provideHttpClient(withInterceptors([authInterceptor]))]
-
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes, withComponentInputBinding()),
+    provideHttpClient(withFetch()),
+    provideAppInitializer(async () => {
+      // inject() only works before the first await.
+      const config = inject(RuntimeConfigService);
+      const api = inject(ApiConfiguration);
+      await config.load();
+      api.rootUrl = config.apiBaseUrl;
+    }),
+  ],
 };

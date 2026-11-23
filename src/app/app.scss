@@ -1,0 +1,29 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--mat-sys-surface);
+  border-bottom: 3px solid var(--brand-gold);
+  box-shadow: 0 6px 24px rgb(90 15 30 / 10%);
+}
+
+.bar {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--brand-accent);
+  text-decoration: none;
+}
+
+main {
+  min-height: 70vh;
+}
