@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
-    "api:gen": "ng-openapi-gen"
+    "api:gen": "node scripts/prepare-openapi.mjs && ng-openapi-gen"
   },
   "private": true,
   "dependencies": {

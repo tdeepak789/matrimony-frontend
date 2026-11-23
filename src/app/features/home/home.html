@@ -1,22 +1,37 @@
 <section class="hero">
   <p class="eyebrow">Shubh Vivah</p>
   <h1>Where families begin a lifelong promise</h1>
-  <p class="lead">
-    The production rewrite is under way. Sign-in, profiles and discovery arrive slice by slice.
-  </p>
+
+  @if (auth.user(); as user) {
+    <p class="lead">
+      You are signed in as {{ user.email }}.
+      @if (!user.profileBasicsCompleted && !auth.isStaff()) {
+        Your profile basics are still missing.
+      } @else {
+        Discovery, interests and photos arrive in the next slices.
+      }
+    </p>
+    <div class="cta">
+      @if (!user.profileBasicsCompleted && !auth.isStaff()) {
+        <a mat-flat-button routerLink="/complete-profile">Complete my profile</a>
+      }
+      <a mat-stroked-button routerLink="/account">My account</a>
+    </div>
+  } @else {
+    <p class="lead">
+      Browse Hindu profiles by caste, star and rasi, and choose who can see your photos. Create your profile in a few minutes.
+    </p>
+    <div class="cta">
+      <a mat-flat-button routerLink="/register">Create my profile</a>
+      <a mat-stroked-button routerLink="/login">Sign in</a>
+    </div>
+  }
 
   <div class="status" role="status" aria-live="polite">
     @switch (state().kind) {
-      @case ('checking') {
-        <mat-icon>hourglass_empty</mat-icon> Checking the server…
-      }
-      @case ('up') {
-        <mat-icon class="ok">check_circle</mat-icon> Server reachable
-      }
-      @case ('down') {
-        <mat-icon class="bad">error</mat-icon> Cannot reach the server
-      }
+      @case ('checking') { <mat-icon>hourglass_empty</mat-icon> Checking the server… }
+      @case ('up') { <mat-icon class="ok">check_circle</mat-icon> Server reachable }
+      @case ('down') { <mat-icon class="bad">error</mat-icon> Cannot reach the server }
     }
-    <button mat-stroked-button type="button" (click)="check()">Check again</button>
   </div>
 </section>

@@ -7,24 +7,23 @@ import { filter, map } from 'rxjs/operators';
 import { StrictHttpResponse } from '../../strict-http-response';
 import { RequestBuilder } from '../../request-builder';
 
-import { PingResponse } from '../../models/ping-response';
 
-export interface ApiV1PingGet$Plain$Params {
+export interface ApiV1AuthLogoutPost$Params {
 }
 
-export function apiV1PingGet$Plain(http: HttpClient, rootUrl: string, params?: ApiV1PingGet$Plain$Params, context?: HttpContext): Observable<StrictHttpResponse<PingResponse>> {
-  const rb = new RequestBuilder(rootUrl, apiV1PingGet$Plain.PATH, 'get');
+export function apiV1AuthLogoutPost(http: HttpClient, rootUrl: string, params?: ApiV1AuthLogoutPost$Params, context?: HttpContext): Observable<StrictHttpResponse<any>> {
+  const rb = new RequestBuilder(rootUrl, apiV1AuthLogoutPost.PATH, 'post');
   if (params) {
   }
 
   return http.request(
-    rb.build({ responseType: 'text', accept: 'text/plain', context })
+    rb.build({ responseType: 'json', accept: 'application/json', context })
   ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
-      return r as StrictHttpResponse<PingResponse>;
+      return r as StrictHttpResponse<any>;
     })
   );
 }
 
-apiV1PingGet$Plain.PATH = '/api/v1/Ping';
+apiV1AuthLogoutPost.PATH = '/api/v1/auth/logout';

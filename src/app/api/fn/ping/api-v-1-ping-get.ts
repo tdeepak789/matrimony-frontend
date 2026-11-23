@@ -9,16 +9,16 @@ import { RequestBuilder } from '../../request-builder';
 
 import { PingResponse } from '../../models/ping-response';
 
-export interface ApiV1PingGet$Json$Params {
+export interface ApiV1PingGet$Params {
 }
 
-export function apiV1PingGet$Json(http: HttpClient, rootUrl: string, params?: ApiV1PingGet$Json$Params, context?: HttpContext): Observable<StrictHttpResponse<PingResponse>> {
-  const rb = new RequestBuilder(rootUrl, apiV1PingGet$Json.PATH, 'get');
+export function apiV1PingGet(http: HttpClient, rootUrl: string, params?: ApiV1PingGet$Params, context?: HttpContext): Observable<StrictHttpResponse<PingResponse>> {
+  const rb = new RequestBuilder(rootUrl, apiV1PingGet.PATH, 'get');
   if (params) {
   }
 
   return http.request(
-    rb.build({ responseType: 'json', accept: 'text/json', context })
+    rb.build({ responseType: 'json', accept: 'application/json', context })
   ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
@@ -27,4 +27,4 @@ export function apiV1PingGet$Json(http: HttpClient, rootUrl: string, params?: Ap
   );
 }
 
-apiV1PingGet$Json.PATH = '/api/v1/Ping';
+apiV1PingGet.PATH = '/api/v1/Ping';

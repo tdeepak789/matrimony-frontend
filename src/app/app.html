@@ -1,6 +1,14 @@
 <header class="top">
   <div class="bar">
     <a class="brand" routerLink="/">Shubh Vivah</a>
+    <span class="spacer"></span>
+    @if (auth.isSignedIn()) {
+      <a mat-button routerLink="/account" routerLinkActive="active">My account</a>
+      <button mat-stroked-button type="button" (click)="signOut()">Sign out</button>
+    } @else {
+      <a mat-button routerLink="/login" routerLinkActive="active">Sign in</a>
+      <a mat-flat-button routerLink="/register">Create profile</a>
+    }
   </div>
 </header>
 <main>
