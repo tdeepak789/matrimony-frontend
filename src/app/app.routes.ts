@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, guestGuard } from './core/auth/guards';
+import { adminGuard, authGuard, guestGuard } from './core/auth/guards';
 
 export const routes: Routes = [
   {
@@ -37,6 +37,16 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/account/account').then((m) => m.Account),
     title: 'My account · Shubh Vivah',
+  },
+  {
+    path: 'admin',
+    canActivate: [authGuard, adminGuard],
+    loadComponent: () => import('./features/admin/admin-shell').then((m) => m.AdminShell),
+    title: 'Admin console · Shubh Vivah',
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'lists' },
+      { path: 'lists', loadComponent: () => import('./features/admin/lists-page').then((m) => m.ListsPage), title: 'Lists · Admin · Shubh Vivah' },
+    ],
   },
   { path: '**', redirectTo: '' },
 ];

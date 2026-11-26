@@ -10,6 +10,143 @@
     }
   ],
   "paths": {
+    "/api/v1/admin/metadata": {
+      "get": {
+        "tags": [
+          "AdminMetadata"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/MetadataCategory"
+            }
+          },
+          {
+            "name": "parentId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminMetadataItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "AdminMetadata"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMetadataRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminMetadataItem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/metadata/{id}": {
+      "put": {
+        "tags": [
+          "AdminMetadata"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMetadataRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminMetadataItem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "AdminMetadata"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auth/register": {
       "post": {
         "tags": [
@@ -313,6 +450,71 @@
         }
       }
     },
+    "/api/v1/metadata": {
+      "get": {
+        "tags": [
+          "Metadata"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetadataBundle"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/metadata/options": {
+      "get": {
+        "tags": [
+          "Metadata"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/MetadataCategory"
+            }
+          },
+          {
+            "name": "parentId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MetadataItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/Ping": {
       "get": {
         "tags": [
@@ -335,6 +537,60 @@
   },
   "components": {
     "schemas": {
+      "AdminMetadataItem": {
+        "required": [
+          "id",
+          "category",
+          "name",
+          "code",
+          "parentId",
+          "displayOrder",
+          "isActive",
+          "childCount",
+          "usageCount"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "$ref": "#/components/schemas/MetadataCategory"
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "parentId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "childCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "usageCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "AuthResponse": {
         "required": [
           "accessToken",
@@ -359,6 +615,29 @@
           }
         }
       },
+      "CasteItem": {
+        "required": [
+          "id",
+          "name",
+          "subCastes"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "subCastes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetadataItem"
+            }
+          }
+        }
+      },
       "ChangePasswordRequest": {
         "required": [
           "currentPassword",
@@ -371,6 +650,36 @@
           },
           "newPassword": {
             "type": "string"
+          }
+        }
+      },
+      "CreateMetadataRequest": {
+        "required": [
+          "category",
+          "name",
+          "code",
+          "parentId"
+        ],
+        "type": "object",
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/MetadataCategory"
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "parentId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           }
         }
       },
@@ -446,6 +755,124 @@
           null
         ]
       },
+      "MetadataBundle": {
+        "required": [
+          "religions",
+          "castes",
+          "motherTongues",
+          "educations",
+          "occupationTypes",
+          "occupations",
+          "diets",
+          "stars",
+          "rasis",
+          "countries"
+        ],
+        "type": "object",
+        "properties": {
+          "religions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetadataItem"
+            }
+          },
+          "castes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CasteItem"
+            }
+          },
+          "motherTongues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetadataItem"
+            }
+          },
+          "educations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetadataItem"
+            }
+          },
+          "occupationTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetadataItem"
+            }
+          },
+          "occupations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetadataItem"
+            }
+          },
+          "diets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetadataItem"
+            }
+          },
+          "stars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetadataItem"
+            }
+          },
+          "rasis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetadataItem"
+            }
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetadataItem"
+            }
+          }
+        }
+      },
+      "MetadataCategory": {
+        "enum": [
+          "Religion",
+          "Caste",
+          "SubCaste",
+          "MotherTongue",
+          "Education",
+          "OccupationType",
+          "Occupation",
+          "Diet",
+          "Star",
+          "Rasi",
+          "Country",
+          "State",
+          "City",
+          "Town"
+        ]
+      },
+      "MetadataItem": {
+        "required": [
+          "id",
+          "name",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "MyProfileResponse": {
         "required": [
           "userId",
@@ -456,6 +883,7 @@
           "dateOfBirth",
           "timeOfBirth",
           "maritalStatus",
+          "motherTongueId",
           "motherTongue",
           "heightCm",
           "basicsCompleted"
@@ -515,6 +943,13 @@
               }
             ]
           },
+          "motherTongueId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
           "motherTongue": {
             "type": [
               "null",
@@ -522,11 +957,9 @@
             ]
           },
           "heightCm": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
               "null",
-              "integer",
-              "string"
+              "integer"
             ],
             "format": "int32"
           },
@@ -652,7 +1085,7 @@
           "dateOfBirth",
           "timeOfBirth",
           "maritalStatus",
-          "motherTongue",
+          "motherTongueId",
           "heightCm"
         ],
         "type": "object",
@@ -680,16 +1113,40 @@
           "maritalStatus": {
             "$ref": "#/components/schemas/MaritalStatus"
           },
-          "motherTongue": {
-            "type": "string"
+          "motherTongueId": {
+            "type": "string",
+            "format": "uuid"
           },
           "heightCm": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "UpdateMetadataRequest": {
+        "required": [
+          "name",
+          "code",
+          "displayOrder",
+          "isActive"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isActive": {
+            "type": "boolean"
           }
         }
       },
@@ -717,10 +1174,16 @@
   },
   "tags": [
     {
+      "name": "AdminMetadata"
+    },
+    {
       "name": "Auth"
     },
     {
       "name": "Me"
+    },
+    {
+      "name": "Metadata"
     },
     {
       "name": "Ping"

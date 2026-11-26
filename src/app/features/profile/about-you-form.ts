@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -10,7 +10,8 @@ import { Api } from '../../api/api';
 import { apiV1MeProfileBasicsPut } from '../../api/fn/me/api-v-1-me-profile-basics-put';
 import { AuthStore } from '../../core/auth/auth.store';
 import { errorMessage } from '../../core/problem';
-import { MARITAL_OPTIONS, MOTHER_TONGUES } from '../../shared/lookups';
+import { MetadataStore } from '../../core/metadata.store';
+import { MARITAL_OPTIONS } from '../../shared/lookups';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 /** Local calendar date as yyyy-MM-dd (never goes through UTC, so the day cannot shift). */
@@ -73,8 +74,8 @@ const toTimeOnly = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}:00`
 
         <mat-form-field appearance="outline">
           <mat-label>Mother tongue</mat-label>
-          <mat-select formControlName="motherTongue">
-            @for (l of tongues; track l) { <mat-option [value]="l">{{ l }}</mat-option> }
+          <mat-select formControlName="motherTongueId">
+            @for (l of tongues(); track l.id) { <mat-option [value]="l.id">{{ l.name }}</mat-option> }
           </mat-select>
           <mat-error>Required</mat-error>
         </mat-form-field>
@@ -101,12 +102,17 @@ export class AboutYouForm {
   protected readonly submitLabel = signal('Save and continue');
 
   protected readonly marital = MARITAL_OPTIONS;
-  protected readonly tongues = MOTHER_TONGUES;
+  private readonly metadata = inject(MetadataStore);
+  protected readonly tongues = computed(() => this.metadata.bundle()?.motherTongues ?? []);
   protected readonly maxDob = (() => { const d = new Date(); d.setFullYear(d.getFullYear() - 18); return d; })();
   protected readonly minDob = (() => { const d = new Date(); d.setFullYear(d.getFullYear() - 100); return d; })();
 
   protected readonly busy = signal(false);
   protected readonly error = signal('');
+
+  constructor() {
+    void this.metadata.load().catch(() => this.error.set('Could not load the lists. Please refresh the page.'));
+  }
 
   protected readonly form = this.fb.group({
     firstName: this.fb.nonNullable.control('', [Validators.required, Validators.maxLength(60)]),
@@ -115,7 +121,7 @@ export class AboutYouForm {
     maritalStatus: this.fb.control<'NeverMarried' | 'Divorced' | 'Widowed' | null>(null, Validators.required),
     dateOfBirth: this.fb.control<Date | null>(null, Validators.required),
     timeOfBirth: this.fb.control<Date | null>(null),
-    motherTongue: this.fb.control<string | null>(null, Validators.required),
+    motherTongueId: this.fb.control<string | null>(null, Validators.required),
     heightCm: this.fb.control<number | null>(null, [Validators.required, Validators.min(120), Validators.max(230)]),
   });
 
@@ -134,7 +140,7 @@ export class AboutYouForm {
           maritalStatus: v.maritalStatus!,
           dateOfBirth: toDateOnly(v.dateOfBirth!),
           timeOfBirth: v.timeOfBirth ? toTimeOnly(v.timeOfBirth) : null,
-          motherTongue: v.motherTongue!,
+          motherTongueId: v.motherTongueId!,
           heightCm: v.heightCm!,
         },
       });

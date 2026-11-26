@@ -14,5 +14,3 @@ export const MARITAL_OPTIONS = [
   { value: 'Widowed', label: 'Widowed' },
 ] as const;
 
-/** Temporary fixed list. Replaced by the managed metadata API in the next slice. */
-export const MOTHER_TONGUES = ['Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Hindi', 'Marathi'];

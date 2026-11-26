@@ -7,9 +7,9 @@ export interface UpdateBasicsRequest {
   dateOfBirth: string;
   firstName: string;
   gender: Gender;
-  heightCm: (number | string);
+  heightCm: number;
   lastName: string;
   maritalStatus: MaritalStatus;
-  motherTongue: string;
+  motherTongueId: string;
   timeOfBirth: (string | null);
 }

@@ -3,6 +3,9 @@
     <a class="brand" routerLink="/">Shubh Vivah</a>
     <span class="spacer"></span>
     @if (auth.isSignedIn()) {
+      @if (auth.isStaff()) {
+        <a mat-button routerLink="/admin" routerLinkActive="active">Admin console</a>
+      }
       <a mat-button routerLink="/account" routerLinkActive="active">My account</a>
       <button mat-stroked-button type="button" (click)="signOut()">Sign out</button>
     } @else {

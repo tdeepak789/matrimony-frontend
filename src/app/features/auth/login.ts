@@ -77,7 +77,9 @@ export class Login {
       const res = await this.store.login(identifier.trim(), password);
       if (res.reactivated) this.snack.open('Welcome back. Your profile is active again.', 'OK', { duration: 5000 });
       const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-      const target = !res.user.profileBasicsCompleted && !this.store.isStaff() ? '/complete-profile' : returnUrl?.startsWith('/') ? returnUrl : '/';
+      const target = returnUrl?.startsWith('/')
+        ? returnUrl
+        : this.store.isStaff() ? '/admin' : !res.user.profileBasicsCompleted ? '/complete-profile' : '/';
       await this.router.navigateByUrl(target);
     } catch (e) {
       if (errorCode(e) === 'not_verified') {

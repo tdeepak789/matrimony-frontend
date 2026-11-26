@@ -23,3 +23,9 @@ export const staffGuard: CanActivateFn = () => {
   const store = inject(AuthStore);
   return store.isStaff() ? true : inject(Router).createUrlTree(['/']);
 };
+
+/** Site Admin only (list management, roles, plans). */
+export const adminGuard: CanActivateFn = () => {
+  const store = inject(AuthStore);
+  return store.user()?.roles.includes('Admin') ? true : inject(Router).createUrlTree(['/']);
+};

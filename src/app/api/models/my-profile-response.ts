@@ -10,10 +10,11 @@ export interface MyProfileResponse {
   dateOfBirth: (string | null);
   firstName: (string | null);
   gender: (null | Gender);
-  heightCm: (number | string | null);
+  heightCm: (number | null);
   lastName: (string | null);
   maritalStatus: (null | MaritalStatus);
   motherTongue: (string | null);
+  motherTongueId: (string | null);
   timeOfBirth: (string | null);
   userId: string;
 }
