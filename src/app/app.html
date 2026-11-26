@@ -7,6 +7,12 @@
         <a mat-button routerLink="/admin" routerLinkActive="active">Admin console</a>
       }
       @if (!auth.isStaff()) {
+        <a mat-button routerLink="/discover" routerLinkActive="active">Discover</a>
+        <a mat-button routerLink="/interests" routerLinkActive="active">
+          Interests
+          @if (counts.counts()?.receivedPending; as n) { <span class="nav-badge" [attr.aria-label]="n + ' new'">{{ n }}</span> }
+        </a>
+        <a mat-button routerLink="/shortlist" routerLinkActive="active">Shortlist</a>
         <a mat-button routerLink="/me" routerLinkActive="active">My profile</a>
       }
       <a mat-button routerLink="/account" routerLinkActive="active">Account</a>

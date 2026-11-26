@@ -39,6 +39,30 @@ export const routes: Routes = [
     title: 'My profile · Shubh Vivah',
   },
   {
+    path: 'discover',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/discover/discover').then((m) => m.Discover),
+    title: 'Discover · Shubh Vivah',
+  },
+  {
+    path: 'profiles/:id',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/discover/profile-view').then((m) => m.ProfileView),
+    title: 'Profile · Shubh Vivah',
+  },
+  {
+    path: 'interests',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/discover/interests').then((m) => m.Interests),
+    title: 'Interests · Shubh Vivah',
+  },
+  {
+    path: 'shortlist',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/discover/shortlist').then((m) => m.Shortlist),
+    title: 'Shortlist · Shubh Vivah',
+  },
+  {
     path: 'account',
     canActivate: [authGuard],
     loadComponent: () => import('./features/account/account').then((m) => m.Account),

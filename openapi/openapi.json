@@ -368,6 +368,477 @@
         }
       }
     },
+    "/api/v1/discover": {
+      "post": {
+        "tags": [
+          "Discover"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiscoverRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscoverResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/profiles/{userId}": {
+      "get": {
+        "tags": [
+          "Discover"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/preferences": {
+      "get": {
+        "tags": [
+          "Discover"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerCriteria"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Discover"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerCriteria"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerCriteria"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/interests": {
+      "get": {
+        "tags": [
+          "Interests"
+        ],
+        "parameters": [
+          {
+            "name": "box",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/InterestBox"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InterestItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Interests"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendInterestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterestInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/interests/counts": {
+      "get": {
+        "tags": [
+          "Interests"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterestCounts"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/interests/{id}/accept": {
+      "post": {
+        "tags": [
+          "Interests"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterestInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/interests/{id}/decline": {
+      "post": {
+        "tags": [
+          "Interests"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterestInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/interests/{id}/withdraw": {
+      "post": {
+        "tags": [
+          "Interests"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterestInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/interests/{id}/revoke": {
+      "post": {
+        "tags": [
+          "Interests"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterestInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shortlist": {
+      "get": {
+        "tags": [
+          "Social"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MemberCard"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shortlist/{userId}": {
+      "put": {
+        "tags": [
+          "Social"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Social"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/blocks": {
+      "get": {
+        "tags": [
+          "Social"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BlockedMember"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/blocks/{userId}": {
+      "put": {
+        "tags": [
+          "Social"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Social"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports": {
+      "post": {
+        "tags": [
+          "Social"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me": {
       "get": {
         "tags": [
@@ -785,6 +1256,27 @@
           }
         }
       },
+      "BlockedMember": {
+        "required": [
+          "userId",
+          "displayName",
+          "blockedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "blockedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "CasteItem": {
         "required": [
           "id",
@@ -884,6 +1376,77 @@
           }
         }
       },
+      "DiscoverRequest": {
+        "required": [
+          "filters"
+        ],
+        "type": "object",
+        "properties": {
+          "filters": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PartnerCriteria"
+              }
+            ]
+          },
+          "sort": {
+            "$ref": "#/components/schemas/DiscoverSort"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "default": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "default": 12
+          }
+        }
+      },
+      "DiscoverResponse": {
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize",
+          "hasPreferences"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberCard"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasPreferences": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DiscoverSort": {
+        "enum": [
+          "BestMatch",
+          "Newest"
+        ],
+        "default": "BestMatch"
+      },
       "ForgotPasswordRequest": {
         "required": [
           "identifier"
@@ -898,13 +1461,96 @@
       "Gender": {
         "enum": [
           "Female",
-          "Male",
-          null
+          "Male"
         ]
       },
       "IFormFile": {
         "type": "string",
         "format": "binary"
+      },
+      "InterestBox": {
+        "enum": [
+          "Received",
+          "Sent",
+          "Accepted"
+        ]
+      },
+      "InterestCounts": {
+        "required": [
+          "receivedPending",
+          "sentPending",
+          "accepted"
+        ],
+        "type": "object",
+        "properties": {
+          "receivedPending": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sentPending": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "accepted": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "InterestDirection": {
+        "enum": [
+          "Sent",
+          "Received"
+        ]
+      },
+      "InterestInfo": {
+        "required": [
+          "id",
+          "direction",
+          "status",
+          "updatedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/InterestDirection"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InterestStatus"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "InterestItem": {
+        "required": [
+          "interest",
+          "member"
+        ],
+        "type": "object",
+        "properties": {
+          "interest": {
+            "$ref": "#/components/schemas/InterestInfo"
+          },
+          "member": {
+            "$ref": "#/components/schemas/MemberCard"
+          }
+        }
+      },
+      "InterestStatus": {
+        "enum": [
+          "Pending",
+          "Accepted",
+          "Declined",
+          "Withdrawn",
+          "Revoked"
+        ]
       },
       "LoginRequest": {
         "required": [
@@ -928,6 +1574,190 @@
           "Widowed",
           null
         ]
+      },
+      "MatchItem": {
+        "required": [
+          "criterion",
+          "matched"
+        ],
+        "type": "object",
+        "properties": {
+          "criterion": {
+            "type": "string"
+          },
+          "matched": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MemberCard": {
+        "required": [
+          "userId",
+          "displayName",
+          "gender",
+          "age",
+          "heightCm",
+          "maritalStatus",
+          "motherTongue",
+          "caste",
+          "subCaste",
+          "star",
+          "rasi",
+          "education",
+          "occupation",
+          "workPlace",
+          "nativePlace",
+          "matchPercent",
+          "photoAccess",
+          "photoUrl",
+          "shortlisted",
+          "interest"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "gender": {
+            "$ref": "#/components/schemas/Gender"
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "heightCm": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "maritalStatus": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MaritalStatus"
+              }
+            ]
+          },
+          "motherTongue": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "caste": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "subCaste": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "star": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "rasi": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "education": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "occupation": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "workPlace": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "nativePlace": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "matchPercent": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "photoAccess": {
+            "$ref": "#/components/schemas/PhotoAccess"
+          },
+          "photoUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "shortlisted": {
+            "type": "boolean"
+          },
+          "interest": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/InterestInfo"
+              }
+            ]
+          }
+        }
       },
       "MetadataBundle": {
         "required": [
@@ -1368,6 +2198,179 @@
           }
         }
       },
+      "PartnerCriteria": {
+        "type": "object",
+        "properties": {
+          "ageMin": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "ageMax": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "heightMinCm": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "heightMaxCm": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "incomeMinLakh": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "incomeMaxLakh": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "maritalStatuses": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MaritalStatus"
+            }
+          },
+          "motherTongueIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "casteIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "subCasteIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "starIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "rasiIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "educationIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "occupationTypeIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "occupationIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "dietIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "workCountryIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "nativeStateIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "PhotoAccess": {
+        "enum": [
+          "None",
+          "Visible",
+          "Hidden"
+        ]
+      },
       "PhotoResponse": {
         "required": [
           "id",
@@ -1439,6 +2442,107 @@
           "Friend"
         ]
       },
+      "ProfilePhotoUrl": {
+        "required": [
+          "id",
+          "thumbUrl",
+          "largeUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "thumbUrl": {
+            "type": "string"
+          },
+          "largeUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "ProfileView": {
+        "required": [
+          "card",
+          "createdFor",
+          "timeOfBirth",
+          "gothram",
+          "occupationType",
+          "annualIncomeLakh",
+          "diet",
+          "about",
+          "photos",
+          "match"
+        ],
+        "type": "object",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/MemberCard"
+          },
+          "createdFor": {
+            "$ref": "#/components/schemas/ProfileCreatedFor"
+          },
+          "timeOfBirth": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "time"
+          },
+          "gothram": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "occupationType": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "annualIncomeLakh": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "diet": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "about": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProfilePhotoUrl"
+            }
+          },
+          "match": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchItem"
+            }
+          }
+        }
+      },
       "RegisterRequest": {
         "required": [
           "phone",
@@ -1497,6 +2601,43 @@
           }
         }
       },
+      "ReportReason": {
+        "enum": [
+          "FakeProfile",
+          "Inappropriate",
+          "Harassment",
+          "AlreadyMarried",
+          "Scam",
+          "Other"
+        ]
+      },
+      "ReportRequest": {
+        "required": [
+          "userId",
+          "reason",
+          "details"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/ReportReason"
+          },
+          "details": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "alsoBlock": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
       "ResendChannel": {
         "enum": [
           "Phone",
@@ -1535,6 +2676,18 @@
           },
           "newPassword": {
             "type": "string"
+          }
+        }
+      },
+      "SendInterestRequest": {
+        "required": [
+          "toUserId"
+        ],
+        "type": "object",
+        "properties": {
+          "toUserId": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -1806,6 +2959,15 @@
     },
     {
       "name": "Auth"
+    },
+    {
+      "name": "Discover"
+    },
+    {
+      "name": "Interests"
+    },
+    {
+      "name": "Social"
     },
     {
       "name": "Me"

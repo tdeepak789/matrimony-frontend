@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Api } from '../../api/api';
@@ -13,13 +13,14 @@ import { CREATED_FOR_OPTIONS, MARITAL_OPTIONS } from '../../shared/lookups';
 import { AboutYouForm } from './about-you-form';
 import { DetailsForm } from './details-form';
 import { PhotoManager } from './photo-manager';
+import { PreferencesForm } from './preferences-form';
 
-type Tab = 'details' | 'photos';
+type Tab = 'details' | 'photos' | 'preferences';
 type Editing = 'none' | 'basics' | 'details';
 
 @Component({
   selector: 'app-my-profile',
-  imports: [RouterLink, MatButtonModule, AboutYouForm, DetailsForm, PhotoManager],
+  imports: [RouterLink, MatButtonModule, AboutYouForm, DetailsForm, PhotoManager, PreferencesForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="page">
@@ -53,6 +54,7 @@ type Editing = 'none' | 'basics' | 'details';
         <nav class="tabs" role="tablist">
           <button role="tab" [attr.aria-selected]="tab() === 'details'" (click)="tab.set('details')">🧾 My details</button>
           <button role="tab" [attr.aria-selected]="tab() === 'photos'" (click)="tab.set('photos')">📷 Photos and privacy</button>
+          <button role="tab" [attr.aria-selected]="tab() === 'preferences'" (click)="tab.set('preferences')">💞 Partner preferences</button>
         </nav>
 
         @if (tab() === 'details') {
@@ -117,6 +119,8 @@ type Editing = 'none' | 'basics' | 'details';
               </div>
             }
           }
+        } @else if (tab() === 'preferences') {
+          <app-preferences-form />
         } @else {
           <app-photo-manager [profile]="p" [gender]="p.gender" (changed)="reload()" />
         }
@@ -162,6 +166,9 @@ export class MyProfile {
   });
 
   constructor() {
+    // Optional ?tab= query parameter, e.g. /me?tab=preferences from the Discover tip.
+    const t = inject(ActivatedRoute).snapshot.queryParamMap.get('tab');
+    if (t === 'details' || t === 'photos' || t === 'preferences') this.tab.set(t);
     void this.reload();
   }
 

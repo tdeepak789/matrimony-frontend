@@ -11,10 +11,11 @@ import { apiV1MeDeactivatePost } from '../../api/fn/me/api-v-1-me-deactivate-pos
 import { AuthStore } from '../../core/auth/auth.store';
 import { errorCode, errorMessage } from '../../core/problem';
 import { ConfirmDialog } from '../../shared/confirm-dialog';
+import { BlockedMembers } from './blocked-members';
 
 @Component({
   selector: 'app-account',
-  imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule],
+  imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule, BlockedMembers],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="auth-page wide">
@@ -48,6 +49,8 @@ import { ConfirmDialog } from '../../shared/confirm-dialog';
         @if (error()) { <p class="error-banner" role="alert">{{ error() }}</p> }
         <div class="actions"><button mat-flat-button type="submit" [disabled]="busy()">Update password</button></div>
       </form>
+
+      @if (!store.isStaff()) { <app-blocked-members /> }
 
       <div class="auth-card">
         <h2>Deactivate my profile</h2>
