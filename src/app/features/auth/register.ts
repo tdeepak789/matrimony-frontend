@@ -14,23 +14,25 @@ import { AuthStore } from '../../core/auth/auth.store';
 import { errorMessage } from '../../core/problem';
 import { CREATED_FOR_OPTIONS } from '../../shared/lookups';
 import { AboutYouForm } from '../profile/about-you-form';
+import { DetailsForm } from '../profile/details-form';
 
-type Step = 'account' | 'verify' | 'about';
+type Step = 'account' | 'verify' | 'about' | 'details';
 const RESEND_SECONDS = 60;
 
 /** Three steps: account details, verify phone and email with one code each, then the basics. */
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, AboutYouForm],
+  imports: [ReactiveFormsModule, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, AboutYouForm, DetailsForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="auth-page wide">
-      <p class="eyebrow">Step {{ stepNumber() }} of 3</p>
+    <section class="auth-page" [class.wide]="true" [class.xwide]="step() === 'details'">
+      <p class="eyebrow">Step {{ stepNumber() }} of 4</p>
       <h1>Create your profile</h1>
       <ol class="steps" aria-label="Progress">
         <li [class.on]="step() === 'account'" [class.done]="step() !== 'account'">Account</li>
-        <li [class.on]="step() === 'verify'" [class.done]="step() === 'about'">Verify</li>
-        <li [class.on]="step() === 'about'">About you</li>
+        <li [class.on]="step() === 'verify'" [class.done]="step() === 'about' || step() === 'details'">Verify</li>
+        <li [class.on]="step() === 'about'" [class.done]="step() === 'details'">About you</li>
+        <li [class.on]="step() === 'details'">Tradition &amp; places</li>
       </ol>
 
       @switch (step()) {
@@ -108,7 +110,14 @@ const RESEND_SECONDS = 60;
         }
         @case ('about') {
           <div class="auth-card">
-            <app-about-you-form (saved)="finish()" />
+            <app-about-you-form (saved)="step.set('details')" />
+          </div>
+        }
+        @case ('details') {
+          <div class="auth-card">
+            <app-details-form submitLabel="Finish" (saved)="finish()">
+              <button mat-stroked-button type="button" (click)="finish()">Skip for now</button>
+            </app-details-form>
           </div>
         }
       }
@@ -154,7 +163,7 @@ export class Register implements OnDestroy {
   }
 
   protected stepNumber(): number {
-    return { account: 1, verify: 2, about: 3 }[this.step()];
+    return { account: 1, verify: 2, about: 3, details: 4 }[this.step()];
   }
 
   ngOnDestroy(): void {
@@ -199,7 +208,7 @@ export class Register implements OnDestroy {
 
   protected async finish(): Promise<void> {
     this.snack.open('Welcome! Your account is ready.', 'OK', { duration: 5000 });
-    await this.router.navigateByUrl('/');
+    await this.router.navigateByUrl('/me');
   }
 
   private startCooldown(): void {

@@ -3,18 +3,42 @@
 
 import { Gender } from '../models/gender';
 import { MaritalStatus } from '../models/marital-status';
+import { NamedRef } from '../models/named-ref';
+import { PhotoVisibility } from '../models/photo-visibility';
 import { ProfileCreatedFor } from '../models/profile-created-for';
 export interface MyProfileResponse {
+  about: (string | null);
+  annualIncomeLakh: (number | null);
   basicsCompleted: boolean;
+  caste: (null | NamedRef);
+  completionPercent: number;
   createdFor: ProfileCreatedFor;
   dateOfBirth: (string | null);
+  diet: (null | NamedRef);
+  education: (null | NamedRef);
   firstName: (string | null);
   gender: (null | Gender);
+  gothram: (string | null);
   heightCm: (number | null);
   lastName: (string | null);
   maritalStatus: (null | MaritalStatus);
-  motherTongue: (string | null);
-  motherTongueId: (string | null);
+  missingTradition: Array<string>;
+  motherTongue: (null | NamedRef);
+  nativeCity: (null | NamedRef);
+  nativeState: (null | NamedRef);
+  nativeTown: (null | NamedRef);
+  occupation: (null | NamedRef);
+  occupationType: (null | NamedRef);
+  photoVisibility: PhotoVisibility;
+  rasi: (null | NamedRef);
+  star: (null | NamedRef);
+  subCaste: (null | NamedRef);
   timeOfBirth: (string | null);
   userId: string;
+  visibleToOthers: boolean;
+  workCity: (null | NamedRef);
+  workCityText: (string | null);
+  workCountry: (null | NamedRef);
+  workState: (null | NamedRef);
+  workTown: (null | NamedRef);
 }

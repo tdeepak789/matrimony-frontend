@@ -24,8 +24,8 @@ import { ConfirmDialog } from '../../shared/confirm-dialog';
       <div class="auth-card">
         <h2>Sign-in details</h2>
         <dl class="kv">
-          <dt>Mobile number</dt><dd>{{ store.user()?.phone }}</dd>
-          <dt>Email</dt><dd>{{ store.user()?.email }}</dd>
+          <dt>📱 Mobile number</dt><dd>{{ store.user()?.phone }}</dd>
+          <dt>✉️ Email</dt><dd>{{ store.user()?.email }}</dd>
         </dl>
         <p class="muted small">To change your mobile number or date of birth, raise a support request.</p>
       </div>

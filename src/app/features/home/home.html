@@ -8,14 +8,15 @@
       @if (!user.profileBasicsCompleted && !auth.isStaff()) {
         Your profile basics are still missing.
       } @else {
-        Discovery, interests and photos arrive in the next slices.
+        Discovery and interests arrive in the next slice.
       }
     </p>
     <div class="cta">
       @if (!user.profileBasicsCompleted && !auth.isStaff()) {
         <a mat-flat-button routerLink="/complete-profile">Complete my profile</a>
       }
-      <a mat-stroked-button routerLink="/account">My account</a>
+      @if (!auth.isStaff()) { <a mat-stroked-button routerLink="/me">My profile</a> }
+      @if (auth.isStaff()) { <a mat-stroked-button routerLink="/admin">Admin console</a> }
     </div>
   } @else {
     <p class="lead">

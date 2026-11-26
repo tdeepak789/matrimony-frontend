@@ -435,6 +435,64 @@
         }
       }
     },
+    "/api/v1/me/profile/details": {
+      "put": {
+        "tags": [
+          "Me"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDetailsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfileResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/profile/photo-visibility": {
+      "put": {
+        "tags": [
+          "Me"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePhotoVisibilityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfileResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/deactivate": {
       "post": {
         "tags": [
@@ -510,6 +568,118 @@
                   }
                 }
               }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/photos": {
+      "get": {
+        "tags": [
+          "MyPhotos"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PhotoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "MyPhotos"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "$ref": "#/components/schemas/IFormFile"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/photos/order": {
+      "put": {
+        "tags": [
+          "MyPhotos"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderPhotosRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PhotoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/photos/{id}": {
+      "delete": {
+        "tags": [
+          "MyPhotos"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
             }
           }
         }
@@ -732,6 +902,10 @@
           null
         ]
       },
+      "IFormFile": {
+        "type": "string",
+        "format": "binary"
+      },
       "LoginRequest": {
         "required": [
           "identifier",
@@ -883,10 +1057,32 @@
           "dateOfBirth",
           "timeOfBirth",
           "maritalStatus",
-          "motherTongueId",
           "motherTongue",
           "heightCm",
-          "basicsCompleted"
+          "caste",
+          "subCaste",
+          "gothram",
+          "star",
+          "rasi",
+          "education",
+          "occupationType",
+          "occupation",
+          "annualIncomeLakh",
+          "nativeState",
+          "nativeCity",
+          "nativeTown",
+          "workCountry",
+          "workState",
+          "workCity",
+          "workTown",
+          "workCityText",
+          "diet",
+          "about",
+          "photoVisibility",
+          "basicsCompleted",
+          "missingTradition",
+          "visibleToOthers",
+          "completionPercent"
         ],
         "type": "object",
         "properties": {
@@ -943,17 +1139,14 @@
               }
             ]
           },
-          "motherTongueId": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "uuid"
-          },
           "motherTongue": {
-            "type": [
-              "null",
-              "string"
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
             ]
           },
           "heightCm": {
@@ -963,10 +1156,263 @@
             ],
             "format": "int32"
           },
+          "caste": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "subCaste": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "gothram": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "star": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "rasi": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "education": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "occupationType": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "occupation": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "annualIncomeLakh": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "nativeState": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "nativeCity": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "nativeTown": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "workCountry": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "workState": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "workCity": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "workTown": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "workCityText": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "diet": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NamedRef"
+              }
+            ]
+          },
+          "about": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "photoVisibility": {
+            "$ref": "#/components/schemas/PhotoVisibility"
+          },
           "basicsCompleted": {
             "type": "boolean"
+          },
+          "missingTradition": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "visibleToOthers": {
+            "type": "boolean"
+          },
+          "completionPercent": {
+            "type": "integer",
+            "format": "int32"
           }
         }
+      },
+      "NamedRef": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "PhotoResponse": {
+        "required": [
+          "id",
+          "sortOrder",
+          "isPrimary",
+          "thumbUrl",
+          "largeUrl",
+          "width",
+          "height"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isPrimary": {
+            "type": "boolean"
+          },
+          "thumbUrl": {
+            "type": "string"
+          },
+          "largeUrl": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PhotoVisibility": {
+        "enum": [
+          "AllMembers",
+          "AcceptedOnly",
+          "InterestSent"
+        ]
       },
       "PingResponse": {
         "required": [
@@ -1033,6 +1479,21 @@
           },
           "emailMasked": {
             "type": "string"
+          }
+        }
+      },
+      "ReorderPhotosRequest": {
+        "required": [
+          "photoIds"
+        ],
+        "type": "object",
+        "properties": {
+          "photoIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         }
       },
@@ -1123,6 +1584,162 @@
           }
         }
       },
+      "UpdateDetailsRequest": {
+        "required": [
+          "casteId",
+          "subCasteId",
+          "gothram",
+          "starId",
+          "rasiId",
+          "educationId",
+          "occupationTypeId",
+          "occupationId",
+          "annualIncomeLakh",
+          "nativeStateId",
+          "nativeCityId",
+          "nativeTownId",
+          "workCountryId",
+          "workStateId",
+          "workCityId",
+          "workTownId",
+          "workCityText",
+          "dietId",
+          "about"
+        ],
+        "type": "object",
+        "properties": {
+          "casteId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "subCasteId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "gothram": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "starId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "rasiId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "educationId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "occupationTypeId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "occupationId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "annualIncomeLakh": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "nativeStateId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "nativeCityId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "nativeTownId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "workCountryId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "workStateId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "workCityId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "workTownId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "workCityText": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "dietId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "about": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "UpdateMetadataRequest": {
         "required": [
           "name",
@@ -1147,6 +1764,17 @@
           },
           "isActive": {
             "type": "boolean"
+          }
+        }
+      },
+      "UpdatePhotoVisibilityRequest": {
+        "required": [
+          "visibility"
+        ],
+        "type": "object",
+        "properties": {
+          "visibility": {
+            "$ref": "#/components/schemas/PhotoVisibility"
           }
         }
       },
@@ -1184,6 +1812,9 @@
     },
     {
       "name": "Metadata"
+    },
+    {
+      "name": "MyPhotos"
     },
     {
       "name": "Ping"

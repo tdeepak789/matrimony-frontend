@@ -33,6 +33,12 @@ export const routes: Routes = [
     title: 'Complete your profile · Shubh Vivah',
   },
   {
+    path: 'me',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/profile/my-profile').then((m) => m.MyProfile),
+    title: 'My profile · Shubh Vivah',
+  },
+  {
     path: 'account',
     canActivate: [authGuard],
     loadComponent: () => import('./features/account/account').then((m) => m.Account),

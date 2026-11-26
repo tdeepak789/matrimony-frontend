@@ -18,6 +18,6 @@ import { AboutYouForm } from './about-you-form';
 export class CompleteProfile {
   private readonly router = inject(Router);
   protected done(): void {
-    void this.router.navigateByUrl('/');
+    void this.router.navigateByUrl('/me');
   }
 }

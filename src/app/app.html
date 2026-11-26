@@ -6,7 +6,10 @@
       @if (auth.isStaff()) {
         <a mat-button routerLink="/admin" routerLinkActive="active">Admin console</a>
       }
-      <a mat-button routerLink="/account" routerLinkActive="active">My account</a>
+      @if (!auth.isStaff()) {
+        <a mat-button routerLink="/me" routerLinkActive="active">My profile</a>
+      }
+      <a mat-button routerLink="/account" routerLinkActive="active">Account</a>
       <button mat-stroked-button type="button" (click)="signOut()">Sign out</button>
     } @else {
       <a mat-button routerLink="/login" routerLinkActive="active">Sign in</a>
