@@ -13,6 +13,8 @@ import { MemberCard as Card } from '../../api/models/member-card';
 import { MyProfileResponse } from '../../api/models/my-profile-response';
 import { PartnerCriteria } from '../../api/models/partner-criteria';
 import { errorCode, errorMessage } from '../../core/problem';
+import { SubscriptionStore } from '../../core/subscription.store';
+import { FILTER_FIELD } from '../../shared/plan-labels';
 import { CriteriaEditor } from './criteria-editor';
 import { MemberCard } from './member-card';
 
@@ -48,7 +50,10 @@ const PAGE_SIZE = 12;
               <button mat-button type="button" (click)="clearAll()">Clear all</button>
             </div>
             <button mat-stroked-button type="button" class="prefs" (click)="usePreferences()">💞 Use my partner preferences</button>
-            <app-criteria-editor [(value)]="filters" />
+            <app-criteria-editor [(value)]="filters" [lockedFields]="subs.lockedFields()" />
+            @if (subs.lockedFields().length) {
+              <p class="muted small">🔒 Some filters need a higher plan. <a routerLink="/plan">See plans</a></p>
+            }
           </aside>
 
           <div class="results">
@@ -120,6 +125,7 @@ const PAGE_SIZE = 12;
 })
 export class Discover {
   private readonly api = inject(Api);
+  protected readonly subs = inject(SubscriptionStore);
 
   protected readonly me = signal<MyProfileResponse | null>(null);
   protected readonly needsBasics = computed(() => this.me() !== null && !this.me()!.basicsCompleted);
@@ -158,6 +164,7 @@ export class Discover {
 
   private async init(): Promise<void> {
     try {
+      void this.subs.load();
       const me = await this.api.invoke(apiV1MeProfileGet);
       this.me.set(me);
       if (!me.basicsCompleted) return;
@@ -198,7 +205,17 @@ export class Discover {
 
   protected async usePreferences(): Promise<void> {
     try {
-      const prefs = await this.api.invoke(apiV1MePreferencesGet);
+      const prefs: PartnerCriteria = { ...(await this.api.invoke(apiV1MePreferencesGet)) };
+      // Leave out preferences on fields the plan locks; the API would refuse them as filters.
+      const locked = this.subs.lockedFields();
+      for (const [key, field] of Object.entries(FILTER_FIELD)) {
+        if (!locked.includes(field)) continue;
+        const k = key as keyof PartnerCriteria;
+        delete prefs[k];
+        if (key.endsWith('Min') || key.endsWith('MinCm') || key.endsWith('MinLakh')) {
+          delete prefs[key.replace('Min', 'Max') as keyof PartnerCriteria];
+        }
+      }
       this.filters.set(prefs);
       this.filtersOpen.set(true);
     } catch (e) {

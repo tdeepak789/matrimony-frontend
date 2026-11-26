@@ -3,6 +3,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthStore } from './core/auth/auth.store';
 import { InterestCountsStore } from './core/interest-counts.store';
+import { SubscriptionStore } from './core/subscription.store';
 
 @Component({
   selector: 'app-root',
@@ -14,6 +15,7 @@ import { InterestCountsStore } from './core/interest-counts.store';
 export class App {
   protected readonly auth = inject(AuthStore);
   protected readonly counts = inject(InterestCountsStore);
+  protected readonly subs = inject(SubscriptionStore);
 
   constructor() {
     // Keep the interests badge in step with who is signed in.
@@ -21,6 +23,9 @@ export class App {
       const user = this.auth.user();
       if (user && !this.auth.isStaff() && user.profileBasicsCompleted) void this.counts.refresh();
       else this.counts.clear();
+      // The plan belongs to whoever is signed in: reload it on every sign-in, forget it on sign-out.
+      if (user && !this.auth.isStaff()) void this.subs.load(true);
+      else this.subs.clear();
     });
   }
 

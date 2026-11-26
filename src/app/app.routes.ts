@@ -63,6 +63,18 @@ export const routes: Routes = [
     title: 'Shortlist · Shubh Vivah',
   },
   {
+    path: 'p/:token',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/discover/profile-view').then((m) => m.ProfileView),
+    title: 'Shared profile · Shubh Vivah',
+  },
+  {
+    path: 'plan',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/plan/my-plan').then((m) => m.MyPlan),
+    title: 'My plan · Shubh Vivah',
+  },
+  {
     path: 'account',
     canActivate: [authGuard],
     loadComponent: () => import('./features/account/account').then((m) => m.Account),
@@ -76,6 +88,13 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'lists' },
       { path: 'lists', loadComponent: () => import('./features/admin/lists-page').then((m) => m.ListsPage), title: 'Lists · Admin · Shubh Vivah' },
+      { path: 'plans', loadComponent: () => import('./features/admin/plans-page').then((m) => m.PlansPage), title: 'Plans · Admin · Shubh Vivah' },
+      { path: 'members', loadComponent: () => import('./features/admin/members-page').then((m) => m.MembersPage), title: 'Member plans · Admin · Shubh Vivah' },
+      {
+        path: 'upgrade-requests',
+        loadComponent: () => import('./features/admin/upgrade-requests-page').then((m) => m.UpgradeRequestsPage),
+        title: 'Upgrade requests · Admin · Shubh Vivah',
+      },
     ],
   },
   { path: '**', redirectTo: '' },

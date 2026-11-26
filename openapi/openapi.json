@@ -1174,10 +1174,509 @@
           }
         }
       }
+    },
+    "/api/v1/me/subscription": {
+      "get": {
+        "tags": [
+          "MySubscription"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MySubscriptionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/upgrade-requests": {
+      "post": {
+        "tags": [
+          "MySubscription"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUpgradeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpgradeRequestItem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/upgrade-requests/{id}/cancel": {
+      "post": {
+        "tags": [
+          "MySubscription"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/share-link": {
+      "get": {
+        "tags": [
+          "MySubscription"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareLinkResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "MySubscription"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareLinkResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "MySubscription"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shared/{token}": {
+      "get": {
+        "tags": [
+          "SharedProfile"
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/plans/catalog": {
+      "get": {
+        "tags": [
+          "AdminSubscriptions"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanCatalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/plans": {
+      "get": {
+        "tags": [
+          "AdminSubscriptions"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlanSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/plans/{id}": {
+      "put": {
+        "tags": [
+          "AdminSubscriptions"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/plans/{id}/make-default": {
+      "post": {
+        "tags": [
+          "AdminSubscriptions"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/members": {
+      "get": {
+        "tags": [
+          "AdminSubscriptions"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminMemberItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/members/{userId}/subscription": {
+      "put": {
+        "tags": [
+          "AdminSubscriptions"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignPlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminMemberItem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/upgrade-requests": {
+      "get": {
+        "tags": [
+          "AdminSubscriptions"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/UpgradeRequestStatus"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UpgradeRequestItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/upgrade-requests/{id}/approve": {
+      "post": {
+        "tags": [
+          "AdminSubscriptions"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandleUpgradeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpgradeRequestItem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/upgrade-requests/{id}/reject": {
+      "post": {
+        "tags": [
+          "AdminSubscriptions"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandleUpgradeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpgradeRequestItem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AdminMemberItem": {
+        "required": [
+          "userId",
+          "name",
+          "email",
+          "phone",
+          "isActive",
+          "assignedPlanId",
+          "effectivePlanName",
+          "expiresAt",
+          "expired"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "phone": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "assignedPlanId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "effectivePlanName": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "expired": {
+            "type": "boolean"
+          }
+        }
+      },
       "AdminMetadataItem": {
         "required": [
           "id",
@@ -1229,6 +1728,26 @@
           "usageCount": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "AssignPlanRequest": {
+        "required": [
+          "planId",
+          "expiresAt"
+        ],
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
           }
         }
       },
@@ -1300,6 +1819,21 @@
           }
         }
       },
+      "CatalogItem": {
+        "required": [
+          "key",
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      },
       "ChangePasswordRequest": {
         "required": [
           "currentPassword",
@@ -1314,6 +1848,34 @@
             "type": "string"
           }
         }
+      },
+      "ContactInfo": {
+        "required": [
+          "phone",
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ContactState": {
+        "enum": [
+          "Visible",
+          "AfterAcceptance",
+          "Locked"
+        ]
       },
       "CreateMetadataRequest": {
         "required": [
@@ -1342,6 +1904,25 @@
               "string"
             ],
             "format": "uuid"
+          }
+        }
+      },
+      "CreateUpgradeRequest": {
+        "required": [
+          "planId",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -1463,6 +2044,28 @@
           "Female",
           "Male"
         ]
+      },
+      "HandleUpgradeRequest": {
+        "required": [
+          "expiresAt",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
       },
       "IFormFile": {
         "type": "string",
@@ -1611,7 +2214,8 @@
           "photoAccess",
           "photoUrl",
           "shortlisted",
-          "interest"
+          "interest",
+          "lockedFields"
         ],
         "type": "object",
         "properties": {
@@ -1756,6 +2360,12 @@
                 "$ref": "#/components/schemas/InterestInfo"
               }
             ]
+          },
+          "lockedFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -2182,6 +2792,51 @@
           }
         }
       },
+      "MySubscriptionResponse": {
+        "required": [
+          "plan",
+          "expiresAt",
+          "onDefaultPlan",
+          "availablePlans",
+          "openRequest",
+          "catalog"
+        ],
+        "type": "object",
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/PlanSummary"
+          },
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "onDefaultPlan": {
+            "type": "boolean"
+          },
+          "availablePlans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanSummary"
+            }
+          },
+          "openRequest": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UpgradeRequestItem"
+              }
+            ]
+          },
+          "catalog": {
+            "$ref": "#/components/schemas/PlanCatalog"
+          }
+        }
+      },
       "NamedRef": {
         "required": [
           "id",
@@ -2433,6 +3088,106 @@
           }
         }
       },
+      "PlanCatalog": {
+        "required": [
+          "fields",
+          "features"
+        ],
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogItem"
+            }
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogItem"
+            }
+          }
+        }
+      },
+      "PlanContactAccess": {
+        "enum": [
+          "Never",
+          "AfterAccepted",
+          "Always"
+        ]
+      },
+      "PlanPhotoAccess": {
+        "enum": [
+          "PrimaryOnly",
+          "All"
+        ]
+      },
+      "PlanSummary": {
+        "required": [
+          "id",
+          "name",
+          "description",
+          "displayOrder",
+          "isHidden",
+          "isDefault",
+          "durationDays",
+          "lockedFields",
+          "photoAccess",
+          "contactAccess",
+          "features"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isHidden": {
+            "type": "boolean"
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "durationDays": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "lockedFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "photoAccess": {
+            "$ref": "#/components/schemas/PlanPhotoAccess"
+          },
+          "contactAccess": {
+            "$ref": "#/components/schemas/PlanContactAccess"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "ProfileCreatedFor": {
         "enum": [
           "Self",
@@ -2473,6 +3228,9 @@
           "diet",
           "about",
           "photos",
+          "morePhotosLocked",
+          "contactState",
+          "contact",
           "match"
         ],
         "type": "object",
@@ -2534,6 +3292,23 @@
             "items": {
               "$ref": "#/components/schemas/ProfilePhotoUrl"
             }
+          },
+          "morePhotosLocked": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "contactState": {
+            "$ref": "#/components/schemas/ContactState"
+          },
+          "contact": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ContactInfo"
+              }
+            ]
           },
           "match": {
             "type": "array",
@@ -2688,6 +3463,22 @@
           "toUserId": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "ShareLinkResponse": {
+        "required": [
+          "token",
+          "createdAt"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -2931,6 +3722,138 @@
           }
         }
       },
+      "UpdatePlanRequest": {
+        "required": [
+          "name",
+          "description",
+          "isHidden",
+          "durationDays",
+          "lockedFields",
+          "photoAccess",
+          "contactAccess",
+          "features"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "isHidden": {
+            "type": "boolean"
+          },
+          "durationDays": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "lockedFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "photoAccess": {
+            "$ref": "#/components/schemas/PlanPhotoAccess"
+          },
+          "contactAccess": {
+            "$ref": "#/components/schemas/PlanContactAccess"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "UpgradeRequestItem": {
+        "required": [
+          "id",
+          "userId",
+          "memberName",
+          "memberEmail",
+          "planId",
+          "planName",
+          "currentPlanName",
+          "message",
+          "status",
+          "createdAt",
+          "handledAt",
+          "adminNote"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "memberName": {
+            "type": "string"
+          },
+          "memberEmail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "planId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planName": {
+            "type": "string"
+          },
+          "currentPlanName": {
+            "type": "string"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/UpgradeRequestStatus"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "handledAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "adminNote": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "UpgradeRequestStatus": {
+        "enum": [
+          "Open",
+          "Approved",
+          "Rejected",
+          "Cancelled"
+        ]
+      },
       "VerifyRegistrationRequest": {
         "required": [
           "registrationId",
@@ -2980,6 +3903,15 @@
     },
     {
       "name": "Ping"
+    },
+    {
+      "name": "MySubscription"
+    },
+    {
+      "name": "SharedProfile"
+    },
+    {
+      "name": "AdminSubscriptions"
     }
   ]
 }

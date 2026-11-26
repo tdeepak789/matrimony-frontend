@@ -14,6 +14,7 @@ export interface MemberCard {
   gender: Gender;
   heightCm: (number | null);
   interest: (null | InterestInfo);
+  lockedFields: Array<string>;
   maritalStatus: (null | MaritalStatus);
   matchPercent: (number | null);
   motherTongue: (null | NamedRef);

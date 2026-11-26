@@ -14,6 +14,7 @@
         </a>
         <a mat-button routerLink="/shortlist" routerLinkActive="active">Shortlist</a>
         <a mat-button routerLink="/me" routerLinkActive="active">My profile</a>
+        <a mat-button routerLink="/plan" routerLinkActive="active">⭐ {{ subs.current()?.plan?.name ?? 'My plan' }}</a>
       }
       <a mat-button routerLink="/account" routerLinkActive="active">Account</a>
       <button mat-stroked-button type="button" (click)="signOut()">Sign out</button>

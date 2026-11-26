@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -15,7 +16,7 @@ import { BlockedMembers } from './blocked-members';
 
 @Component({
   selector: 'app-account',
-  imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule, BlockedMembers],
+  imports: [RouterLink, ReactiveFormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule, BlockedMembers],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="auth-page wide">
@@ -29,6 +30,7 @@ import { BlockedMembers } from './blocked-members';
           <dt>✉️ Email</dt><dd>{{ store.user()?.email }}</dd>
         </dl>
         <p class="muted small">To change your mobile number or date of birth, raise a support request.</p>
+        @if (!store.isStaff()) { <p><a routerLink="/plan">⭐ My plan and upgrades</a></p> }
       </div>
 
       <form class="auth-card" [formGroup]="pwForm" (ngSubmit)="changePassword()" novalidate>

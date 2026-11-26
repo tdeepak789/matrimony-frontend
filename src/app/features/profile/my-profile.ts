@@ -14,13 +14,14 @@ import { AboutYouForm } from './about-you-form';
 import { DetailsForm } from './details-form';
 import { PhotoManager } from './photo-manager';
 import { PreferencesForm } from './preferences-form';
+import { ShareLinkCard } from './share-link-card';
 
 type Tab = 'details' | 'photos' | 'preferences';
 type Editing = 'none' | 'basics' | 'details';
 
 @Component({
   selector: 'app-my-profile',
-  imports: [RouterLink, MatButtonModule, AboutYouForm, DetailsForm, PhotoManager, PreferencesForm],
+  imports: [RouterLink, MatButtonModule, AboutYouForm, DetailsForm, PhotoManager, PreferencesForm, ShareLinkCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="page">
@@ -111,6 +112,7 @@ type Editing = 'none' | 'basics' | 'details';
                     <dt>🍽️ Food</dt><dd>{{ n(p.diet) }}</dd>
                   </dl>
                 </div>
+                @if (p.visibleToOthers) { <app-share-link-card /> }
                 <div class="auth-card">
                   <div class="row"><h2>🙂 About me</h2><button mat-stroked-button type="button" (click)="edit('details')">✏️ Edit</button></div>
                   <p>{{ p.about || 'Nothing yet. A few lines about you and your family help others get to know you.' }}</p>

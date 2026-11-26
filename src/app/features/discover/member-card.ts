@@ -45,7 +45,11 @@ import { MemberActions } from './member-actions';
         @if (c.education || c.occupation) {
           <p class="line">💼 {{ [c.education?.name, c.occupation?.name].filter(isText).join(' · ') }}</p>
         }
-        @if (c.workPlace) { <p class="line">🏢 {{ c.workPlace }}</p> }
+        @if (c.workPlace) {
+          <p class="line">🏢 {{ c.workPlace }}</p>
+        } @else if (c.lockedFields.includes('workPlace')) {
+          <p class="line locked">🏢 🔒 Work place on higher plans</p>
+        }
       </div>
       <div class="foot">
         <app-interest-button [userId]="c.userId" [name]="c.displayName" [interest]="c.interest" [full]="fullActions()" (changed)="onInterest($event)" />
@@ -73,6 +77,7 @@ import { MemberActions } from './member-actions';
     .name:hover { color: var(--brand-accent); }
     .facts { margin: 2px 0 8px; color: var(--mat-sys-on-surface-variant); font-size: 14px; }
     .line { margin: 2px 0; font-size: 14px; }
+    .line.locked { color: var(--mat-sys-on-surface-variant); }
     .foot { padding: 10px 16px 16px; }
   `,
 })

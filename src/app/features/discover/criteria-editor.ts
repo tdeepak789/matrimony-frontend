@@ -16,6 +16,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { PartnerCriteria } from '../../api/models/partner-criteria';
 import { MetadataStore } from '../../core/metadata.store';
 import { MARITAL_OPTIONS } from '../../shared/lookups';
+import { FILTER_FIELD } from '../../shared/plan-labels';
 import { PickOption } from '../../shared/meta-picker';
 
 export type ListKey =
@@ -69,12 +70,14 @@ interface RangeRow {
   template: `
     <mat-accordion multi displayMode="flat">
       @for (r of ranges; track r.min) {
-        <mat-expansion-panel>
+        <mat-expansion-panel [disabled]="isLocked(r.min)" [class.locked]="isLocked(r.min)">
           <mat-expansion-panel-header>
             <mat-panel-title>{{ r.emoji }} {{ r.label }}</mat-panel-title>
-            <mat-panel-description [class.set]="rangeSummary(r) !== 'Any'">{{
-              rangeSummary(r)
-            }}</mat-panel-description>
+            @if (isLocked(r.min)) {
+              <mat-panel-description class="lock" title="Upgrade your plan to use this filter">🔒 Upgrade</mat-panel-description>
+            } @else {
+              <mat-panel-description [class.set]="rangeSummary(r) !== 'Any'">{{ rangeSummary(r) }}</mat-panel-description>
+            }
           </mat-expansion-panel-header>
           <ng-template matExpansionPanelContent>
             <div class="range">
@@ -110,12 +113,14 @@ interface RangeRow {
         </mat-expansion-panel>
       }
       @for (r of lists; track r.key) {
-        <mat-expansion-panel>
+        <mat-expansion-panel [disabled]="isLocked(r.key)" [class.locked]="isLocked(r.key)">
           <mat-expansion-panel-header>
             <mat-panel-title>{{ r.emoji }} {{ r.label }}</mat-panel-title>
-            <mat-panel-description [class.set]="list(r.key).length > 0">{{
-              listSummary(r)
-            }}</mat-panel-description>
+            @if (isLocked(r.key)) {
+              <mat-panel-description class="lock" title="Upgrade your plan to use this filter">🔒 Upgrade</mat-panel-description>
+            } @else {
+              <mat-panel-description [class.set]="list(r.key).length > 0">{{ listSummary(r) }}</mat-panel-description>
+            }
           </mat-expansion-panel-header>
           <ng-template matExpansionPanelContent>
             <mat-form-field subscriptSizing="dynamic">
@@ -171,6 +176,13 @@ interface RangeRow {
       white-space: nowrap;
       display: block;
     }
+    mat-panel-description.lock {
+      color: var(--mat-sys-on-surface-variant);
+      font-size: 13px;
+    }
+    .locked mat-panel-title {
+      opacity: 0.6;
+    }
     mat-panel-description.set {
       color: var(--brand-accent);
       font-weight: 600;
@@ -183,6 +195,8 @@ export class CriteriaEditor {
   readonly value = model.required<PartnerCriteria>();
   /** Which list rows to show; all by default. */
   readonly only = input<ListKey[] | null>(null);
+  /** Plan-locked field keys. Rows that read them are disabled (the API rejects such filters too). */
+  readonly lockedFields = input<string[]>([]);
 
   private readonly states = signal<PickOption[]>([]);
   private readonly bundle = this.metadata.bundle;
@@ -295,6 +309,11 @@ export class CriteriaEditor {
       const india = b.countries.find((c) => c.code === 'IN');
       if (india) this.states.set(await this.metadata.options('State', india.id));
     });
+  }
+
+  protected isLocked(rowKey: string): boolean {
+    const field = FILTER_FIELD[rowKey];
+    return !!field && this.lockedFields().includes(field);
   }
 
   protected list(key: ListKey): string[] {
