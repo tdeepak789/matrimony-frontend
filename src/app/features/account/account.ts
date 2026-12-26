@@ -30,7 +30,7 @@ import { BlockedMembers } from './blocked-members';
           <dt>✉️ Email</dt><dd>{{ store.user()?.email }}</dd>
         </dl>
         <p class="muted small">To change your mobile number or date of birth, raise a support request.</p>
-        @if (!store.isStaff()) { <p><a routerLink="/plan">⭐ My plan and upgrades</a></p> }
+        @if (!store.isStaff()) { <p><a routerLink="/plan">⭐ My plan and upgrades</a> · <a routerLink="/support">🛟 Help and support</a></p> }
       </div>
 
       <form class="auth-card" [formGroup]="pwForm" (ngSubmit)="changePassword()" novalidate>

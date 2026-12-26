@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
-import { adminGuard, authGuard, guestGuard } from './core/auth/guards';
+import { adminGuard, adminHomeGuard, authGuard, guestGuard, permissionGuard, staffGuard } from './core/auth/guards';
+import { PERM } from './core/staff.store';
 
 export const routes: Routes = [
   {
@@ -75,6 +76,18 @@ export const routes: Routes = [
     title: 'My plan · Shubh Vivah',
   },
   {
+    path: 'support',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/support/support-page').then((m) => m.SupportPage),
+    title: 'Help and support · Shubh Vivah',
+  },
+  {
+    path: 'support/:id',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/support/ticket-page').then((m) => m.TicketPage),
+    title: 'Request · Shubh Vivah',
+  },
+  {
     path: 'account',
     canActivate: [authGuard],
     loadComponent: () => import('./features/account/account').then((m) => m.Account),
@@ -82,16 +95,59 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
-    canActivate: [authGuard, adminGuard],
+    canActivate: [authGuard, staffGuard],
     loadComponent: () => import('./features/admin/admin-shell').then((m) => m.AdminShell),
     title: 'Admin console · Shubh Vivah',
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'lists' },
-      { path: 'lists', loadComponent: () => import('./features/admin/lists-page').then((m) => m.ListsPage), title: 'Lists · Admin · Shubh Vivah' },
-      { path: 'plans', loadComponent: () => import('./features/admin/plans-page').then((m) => m.PlansPage), title: 'Plans · Admin · Shubh Vivah' },
-      { path: 'members', loadComponent: () => import('./features/admin/members-page').then((m) => m.MembersPage), title: 'Member plans · Admin · Shubh Vivah' },
+      { path: '', pathMatch: 'full', canActivate: [adminHomeGuard], children: [] },
+      {
+        path: 'directory',
+        canActivate: [permissionGuard(PERM.profiles)],
+        loadComponent: () => import('./features/admin/directory-page').then((m) => m.DirectoryPage),
+        title: 'Directory · Admin · Shubh Vivah',
+      },
+      {
+        path: 'directory/:id',
+        canActivate: [permissionGuard(PERM.profiles)],
+        loadComponent: () => import('./features/admin/directory-detail').then((m) => m.DirectoryDetailPage),
+        title: 'Member · Admin · Shubh Vivah',
+      },
+      {
+        path: 'tickets',
+        canActivate: [permissionGuard(PERM.tickets)],
+        loadComponent: () => import('./features/admin/tickets-page').then((m) => m.TicketsPage),
+        title: 'Support · Admin · Shubh Vivah',
+      },
+      {
+        path: 'tickets/:id',
+        canActivate: [permissionGuard(PERM.tickets)],
+        loadComponent: () => import('./features/admin/ticket-detail').then((m) => m.TicketDetailPage),
+        title: 'Request · Admin · Shubh Vivah',
+      },
+      {
+        path: 'reports',
+        canActivate: [permissionGuard(PERM.reports)],
+        loadComponent: () => import('./features/admin/reports-page').then((m) => m.ReportsPage),
+        title: 'Reports · Admin · Shubh Vivah',
+      },
+      {
+        path: 'staff',
+        canActivate: [adminGuard],
+        loadComponent: () => import('./features/admin/staff-page').then((m) => m.StaffPage),
+        title: 'Staff · Admin · Shubh Vivah',
+      },
+      {
+        path: 'audit',
+        canActivate: [adminGuard],
+        loadComponent: () => import('./features/admin/audit-page').then((m) => m.AuditPage),
+        title: 'Audit log · Admin · Shubh Vivah',
+      },
+      { path: 'lists', canActivate: [permissionGuard(PERM.lists)], loadComponent: () => import('./features/admin/lists-page').then((m) => m.ListsPage), title: 'Lists · Admin · Shubh Vivah' },
+      { path: 'plans', canActivate: [adminGuard], loadComponent: () => import('./features/admin/plans-page').then((m) => m.PlansPage), title: 'Plans · Admin · Shubh Vivah' },
+      { path: 'members', canActivate: [permissionGuard(PERM.plans)], loadComponent: () => import('./features/admin/members-page').then((m) => m.MembersPage), title: 'Member plans · Admin · Shubh Vivah' },
       {
         path: 'upgrade-requests',
+        canActivate: [permissionGuard(PERM.plans)],
         loadComponent: () => import('./features/admin/upgrade-requests-page').then((m) => m.UpgradeRequestsPage),
         title: 'Upgrade requests · Admin · Shubh Vivah',
       },

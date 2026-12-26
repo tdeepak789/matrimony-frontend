@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { apiV1MeBiodataGet } from '../../api/fn/my-biodata/api-v-1-me-biodata-get';
+import { BiodataService } from '../../shared/biodata';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Api } from '../../api/api';
@@ -26,7 +28,12 @@ type Editing = 'none' | 'basics' | 'details';
   template: `
     <section class="page">
       <p class="eyebrow">My profile</p>
-      <h1>{{ fullName() || 'My profile' }}</h1>
+      <div class="title-row">
+        <h1>{{ fullName() || 'My profile' }}</h1>
+        @if (profile()?.basicsCompleted) {
+          <button mat-stroked-button type="button" (click)="biodata()">📄 Download my biodata</button>
+        }
+      </div>
 
       @if (error()) { <p class="error-banner" role="alert">{{ error() }}</p> }
 
@@ -134,6 +141,7 @@ type Editing = 'none' | 'basics' | 'details';
   styles: `
     .page { max-width: 1100px; margin: 0 auto; padding: 32px 16px 64px; }
     h1 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 46px); margin: 0 0 16px; }
+    .title-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .banner { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 16px; border-radius: 16px; margin-bottom: 16px; }
     .banner.warn { background: color-mix(in srgb, var(--brand-gold) 22%, transparent); }
     .banner.ok { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
@@ -151,6 +159,7 @@ export class MyProfile {
   private readonly api = inject(Api);
   private readonly auth = inject(AuthStore);
   private readonly snack = inject(MatSnackBar);
+  private readonly bio = inject(BiodataService);
 
   protected readonly profile = signal<MyProfileResponse | null>(null);
   protected readonly error = signal('');
@@ -172,6 +181,10 @@ export class MyProfile {
     const t = inject(ActivatedRoute).snapshot.queryParamMap.get('tab');
     if (t === 'details' || t === 'photos' || t === 'preferences') this.tab.set(t);
     void this.reload();
+  }
+
+  protected biodata(): void {
+    this.bio.open(() => this.api.invoke(apiV1MeBiodataGet), 'my-biodata');
   }
 
   protected async reload(): Promise<void> {

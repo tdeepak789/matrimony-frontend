@@ -1,5 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
+import { StaffStore } from '../staff.store';
 import { AuthStore } from './auth.store';
 
 /**
@@ -29,3 +30,35 @@ export const adminGuard: CanActivateFn = () => {
   const store = inject(AuthStore);
   return store.user()?.roles.includes('Admin') ? true : inject(Router).createUrlTree(['/']);
 };
+
+/** Staff with a given permission (a Site Admin has them all). The API checks it again on every call. */
+export const permissionGuard =
+  (permission: string): CanActivateFn =>
+  async () => {
+    const staff = inject(StaffStore);
+    const router = inject(Router);
+    await staff.load();
+    return staff.can(permission) ? true : router.createUrlTree(['/admin']);
+  };
+
+/** /admin on its own: send staff to the first tab they are allowed to open. */
+export const adminHomeGuard: CanActivateFn = async () => {
+  const staff = inject(StaffStore);
+  const router = inject(Router);
+  await staff.load();
+  const first = ADMIN_HOME_ORDER.find((t) => (t.admin ? staff.isAdmin() : staff.can(t.permission!)));
+  return router.createUrlTree(['/admin', first?.path ?? 'none']);
+};
+
+/** Tab order for the admin console; also decides where /admin lands. */
+export const ADMIN_HOME_ORDER: { path: string; permission?: string; admin?: boolean }[] = [
+  { path: 'directory', permission: 'viewFullProfiles' },
+  { path: 'tickets', permission: 'handleTickets' },
+  { path: 'reports', permission: 'reviewReports' },
+  { path: 'members', permission: 'assignPlans' },
+  { path: 'upgrade-requests', permission: 'assignPlans' },
+  { path: 'lists', permission: 'manageLists' },
+  { path: 'plans', admin: true },
+  { path: 'staff', admin: true },
+  { path: 'audit', admin: true },
+];
