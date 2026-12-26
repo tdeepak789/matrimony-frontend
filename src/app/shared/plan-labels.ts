@@ -12,8 +12,6 @@ export const CONTACT_ACCESS_LABELS: Record<PlanContactAccess, string> = {
   Always: 'Always',
 };
 
-export const SHARE_PROFILE_LINK = 'shareProfileLink';
-
 /** Which plan-lockable field each filter row reads (keys from the API catalog). */
 export const FILTER_FIELD: Record<string, string> = {
   incomeMinLakh: 'income',

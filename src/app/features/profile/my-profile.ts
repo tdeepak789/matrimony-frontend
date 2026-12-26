@@ -16,6 +16,8 @@ import { AboutYouForm } from './about-you-form';
 import { DetailsForm } from './details-form';
 import { PhotoManager } from './photo-manager';
 import { PreferencesForm } from './preferences-form';
+import { ShareLinkStore } from '../../core/share-link.store';
+import { ShareProfileService } from '../../shared/share-profile';
 import { ShareLinkCard } from './share-link-card';
 
 type Tab = 'details' | 'photos' | 'preferences';
@@ -31,7 +33,12 @@ type Editing = 'none' | 'basics' | 'details';
       <div class="title-row">
         <h1>{{ fullName() || 'My profile' }}</h1>
         @if (profile()?.basicsCompleted) {
-          <button mat-stroked-button type="button" (click)="biodata()">📄 Download my biodata</button>
+          <span class="title-actions">
+            @if (profile()?.visibleToOthers) {
+              <button mat-flat-button type="button" (click)="shareProfile()">🔗 Share profile</button>
+            }
+            <button mat-stroked-button type="button" (click)="biodata()">📄 Download my biodata</button>
+          </span>
         }
       </div>
 
@@ -142,6 +149,7 @@ type Editing = 'none' | 'basics' | 'details';
     .page { max-width: 1100px; margin: 0 auto; padding: 32px 16px 64px; }
     h1 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 46px); margin: 0 0 16px; }
     .title-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .title-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .banner { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 16px; border-radius: 16px; margin-bottom: 16px; }
     .banner.warn { background: color-mix(in srgb, var(--brand-gold) 22%, transparent); }
     .banner.ok { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
@@ -160,6 +168,8 @@ export class MyProfile {
   private readonly auth = inject(AuthStore);
   private readonly snack = inject(MatSnackBar);
   private readonly bio = inject(BiodataService);
+  private readonly sharer = inject(ShareProfileService);
+  private readonly links = inject(ShareLinkStore);
 
   protected readonly profile = signal<MyProfileResponse | null>(null);
   protected readonly error = signal('');
@@ -181,6 +191,15 @@ export class MyProfile {
     const t = inject(ActivatedRoute).snapshot.queryParamMap.get('tab');
     if (t === 'details' || t === 'photos' || t === 'preferences') this.tab.set(t);
     void this.reload();
+    this.links.load().catch(() => undefined); // preload so Share can open the phone's share sheet straight from the tap
+  }
+
+  protected async shareProfile(): Promise<void> {
+    try {
+      await this.sharer.share(await this.sharer.mine());
+    } catch (e) {
+      this.snack.open(errorMessage(e), 'OK', { duration: 5000 });
+    }
   }
 
   protected biodata(): void {

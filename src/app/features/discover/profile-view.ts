@@ -14,6 +14,7 @@ import { errorCode, errorMessage } from '../../core/problem';
 import { ApiUrlPipe } from '../../shared/api-url.pipe';
 import { formatTime } from '../../shared/date-time';
 import { CREATED_FOR_OPTIONS, MARITAL_OPTIONS } from '../../shared/lookups';
+import { ShareProfileService } from '../../shared/share-profile';
 import { Silhouette } from '../../shared/silhouette';
 import { InterestButton } from './interest-button';
 import { MemberActions } from './member-actions';
@@ -74,6 +75,11 @@ import { MemberActions } from './member-actions';
                         [attr.aria-pressed]="c.shortlisted" [attr.aria-label]="c.shortlisted ? 'Remove from shortlist' : 'Add to shortlist'"
                         [matTooltip]="c.shortlisted ? 'In your shortlist' : 'Add to shortlist'">
                   <mat-icon>{{ c.shortlisted ? 'star' : 'star_border' }}</mat-icon>
+                </button>
+              }
+              @if (!token()) {
+                <button mat-icon-button type="button" (click)="share()" aria-label="Share profile" matTooltip="Share profile">
+                  <mat-icon>share</mat-icon>
                 </button>
               }
               <button mat-icon-button type="button" [matMenuTriggerFor]="more" aria-label="More actions"><mat-icon>more_vert</mat-icon></button>
@@ -195,6 +201,7 @@ export class ProfileView {
   private readonly actions = inject(MemberActions);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
+  private readonly sharer = inject(ShareProfileService);
 
   /** Route parameters (component input binding): one of the two is set. */
   readonly id = input<string>();
@@ -257,6 +264,11 @@ export class ProfileView {
   protected back(): void {
     if (window.history.length > 1) this.location.back();
     else void this.router.navigate(['/discover']);
+  }
+
+  protected async share(): Promise<void> {
+    const v = this.view();
+    if (v) await this.sharer.share(this.sharer.other(v.card.userId, v.card.displayName));
   }
 
   protected async toggleStar(): Promise<void> {
