@@ -11,7 +11,7 @@ import { MyProfileResponse } from '../../api/models/my-profile-response';
 import { AuthStore } from '../../core/auth/auth.store';
 import { MetadataStore } from '../../core/metadata.store';
 import { errorMessage } from '../../core/problem';
-import { formatTime, fromDateOnly, parseTime, timeValidator, toDateOnly } from '../../shared/date-time';
+import { fromDateOnly, timePartsValidator, toDateOnly, toTime24, toTimeParts } from '../../shared/date-time';
 import { MARITAL_OPTIONS } from '../../shared/lookups';
 
 /** "About you": name, gender, birth details and the basics. Used in the sign-up wizard and on My profile. */
@@ -57,12 +57,38 @@ import { MARITAL_OPTIONS } from '../../shared/lookups';
           <mat-hint>{{ dobLocked() ? 'Locked. Raise a support request to change it.' : '18 or older. Others see your age, not this date.' }}</mat-hint>
           <mat-error>Choose a valid date. You must be at least 18.</mat-error>
         </mat-form-field>
-        <mat-form-field>
-          <mat-label>Time of birth (optional)</mat-label>
-          <input matInput formControlName="timeOfBirth" placeholder="e.g. 6:45 AM" inputmode="text" autocomplete="off" (blur)="tidyTime()" />
-          <mat-hint>Type the exact time, like 6:45 AM or 18:45. Used for horoscope matching.</mat-hint>
-          <mat-error>Type a time like 6:45 AM or 18:45</mat-error>
-        </mat-form-field>
+        <fieldset class="tob" formGroupName="timeOfBirth">
+          <legend>Time of birth (optional)</legend>
+          <div class="tob-row">
+            <mat-form-field>
+              <mat-label>Hour</mat-label>
+              <mat-select formControlName="hour">
+                <mat-option [value]="null">—</mat-option>
+                @for (h of hours; track h) { <mat-option [value]="h">{{ h }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Minute</mat-label>
+              <mat-select formControlName="minute">
+                <mat-option [value]="null">—</mat-option>
+                @for (m of minutes; track m) { <mat-option [value]="m">{{ two(m) }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>AM / PM</mat-label>
+              <mat-select formControlName="meridiem">
+                <mat-option [value]="null">—</mat-option>
+                <mat-option value="AM">AM</mat-option>
+                <mat-option value="PM">PM</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          @if (form.controls.timeOfBirth.touched && form.controls.timeOfBirth.invalid) {
+            <p class="tob-error" role="alert">Choose the hour, the minutes and AM or PM, or leave all three empty.</p>
+          } @else {
+            <p class="muted small">Pick the exact time in 12-hour format (hh:mm). Used for horoscope matching.</p>
+          }
+        </fieldset>
 
         <mat-form-field>
           <mat-label>Mother tongue</mat-label>
@@ -85,6 +111,13 @@ import { MARITAL_OPTIONS } from '../../shared/lookups';
       </div>
     </form>
   `,
+  styles: `
+    .tob { grid-column: 1 / -1; border: 0; margin: 0; padding: 0; min-width: 0; }
+    .tob legend { padding: 0; margin-bottom: 6px; color: var(--mat-sys-on-surface-variant); }
+    .tob-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .tob p { margin: 0; }
+    .tob-error { color: var(--mat-sys-error); font-size: 12px; }
+  `,
 })
 export class AboutYouForm {
   private readonly fb = inject(FormBuilder);
@@ -98,6 +131,9 @@ export class AboutYouForm {
   readonly saved = output<MyProfileResponse>();
 
   protected readonly marital = MARITAL_OPTIONS;
+  protected readonly hours = Array.from({ length: 12 }, (_, i) => i + 1);
+  protected readonly minutes = Array.from({ length: 60 }, (_, i) => i);
+  protected readonly two = (n: number) => String(n).padStart(2, '0');
   protected readonly tongues = computed(() => this.metadata.bundle()?.motherTongues ?? []);
   protected readonly maxDob = (() => { const d = new Date(); d.setFullYear(d.getFullYear() - 18); return d; })();
   protected readonly minDob = (() => { const d = new Date(); d.setFullYear(d.getFullYear() - 100); return d; })();
@@ -112,7 +148,10 @@ export class AboutYouForm {
     gender: this.fb.control<'Female' | 'Male' | null>(null, Validators.required),
     maritalStatus: this.fb.control<'NeverMarried' | 'Divorced' | 'Widowed' | null>(null, Validators.required),
     dateOfBirth: this.fb.control<Date | null>(null, Validators.required),
-    timeOfBirth: this.fb.control<string | null>(null, timeValidator),
+    timeOfBirth: this.fb.group(
+      { hour: this.fb.control<number | null>(null), minute: this.fb.control<number | null>(null), meridiem: this.fb.control<'AM' | 'PM' | null>(null) },
+      { validators: timePartsValidator },
+    ),
     motherTongueId: this.fb.control<string | null>(null, Validators.required),
     heightCm: this.fb.control<number | null>(null, [Validators.required, Validators.min(120), Validators.max(230)]),
   });
@@ -128,19 +167,12 @@ export class AboutYouForm {
         gender: p.gender ?? null,
         maritalStatus: p.maritalStatus ?? null,
         dateOfBirth: fromDateOnly(p.dateOfBirth),
-        timeOfBirth: p.timeOfBirth ? formatTime(p.timeOfBirth) : null,
+        timeOfBirth: toTimeParts(p.timeOfBirth),
         motherTongueId: p.motherTongue?.id ?? null,
         heightCm: p.heightCm ?? null,
       });
       if (p.dateOfBirth) this.form.controls.dateOfBirth.disable();
     });
-  }
-
-  /** Rewrites a valid typed time in one clear format, e.g. "645pm" becomes "6:45 PM". */
-  protected tidyTime(): void {
-    const c = this.form.controls.timeOfBirth;
-    const parsed = parseTime(c.value);
-    if (parsed) c.setValue(formatTime(parsed));
   }
 
   protected async submit(): Promise<void> {
@@ -157,7 +189,7 @@ export class AboutYouForm {
           gender: v.gender!,
           maritalStatus: v.maritalStatus!,
           dateOfBirth: toDateOnly(v.dateOfBirth!),
-          timeOfBirth: parseTime(v.timeOfBirth),
+          timeOfBirth: toTime24(v.timeOfBirth),
           motherTongueId: v.motherTongueId!,
           heightCm: v.heightCm!,
         },

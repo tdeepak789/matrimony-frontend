@@ -12,26 +12,34 @@ export function fromDateOnly(value: string | null | undefined): Date | null {
   return new Date(y, m - 1, d);
 }
 
-/**
- * Reads a typed time of birth. Accepts 12-hour ("6:45 am", "06.45 PM", "645pm") and 24-hour ("18:45")
- * forms and returns "HH:mm:00", or null when it cannot be understood.
- */
-export function parseTime(text: string | null | undefined): string | null {
-  if (!text) return null;
-  const m = text.trim().toLowerCase().replace(/\s+/g, '').match(/^(\d{1,2})(?:[:.]?(\d{2}))?(am|pm|a|p)?$/);
-  if (!m) return null;
-  let hours = Number(m[1]);
-  const minutes = m[2] ? Number(m[2]) : 0;
-  const meridiem = m[3]?.[0];
-  if (minutes > 59) return null;
-  if (meridiem) {
-    if (hours < 1 || hours > 12) return null;
-    if (meridiem === 'a' && hours === 12) hours = 0;
-    if (meridiem === 'p' && hours !== 12) hours += 12;
-  } else if (hours > 23) {
-    return null;
-  }
-  return `${pad(hours)}:${pad(minutes)}:00`;
+export type Meridiem = 'AM' | 'PM';
+
+/** Time of birth as picked from three lists: hour 1-12, minute 0-59 and AM/PM. */
+export interface TimeParts {
+  hour: number | null;
+  minute: number | null;
+  meridiem: Meridiem | null;
+}
+
+/** Picked parts -> "HH:mm:00" (24-hour, as the API stores it), or null unless all three are chosen. */
+export function toTime24({ hour, minute, meridiem }: TimeParts): string | null {
+  if (hour === null || minute === null || meridiem === null) return null;
+  const h = (hour % 12) + (meridiem === 'PM' ? 12 : 0);
+  return `${pad(h)}:${pad(minute)}:00`;
+}
+
+/** "18:45:00" -> { hour: 6, minute: 45, meridiem: 'PM' } for filling the pickers. */
+export function toTimeParts(value: string | null | undefined): TimeParts {
+  if (!value) return { hour: null, minute: null, meridiem: null };
+  const [h, m] = value.split(':').map(Number);
+  return { hour: h % 12 || 12, minute: m, meridiem: h >= 12 ? 'PM' : 'AM' };
+}
+
+/** Optional time: either nothing is chosen or hour, minute and AM/PM all are. */
+export function timePartsValidator(control: AbstractControl): ValidationErrors | null {
+  const { hour, minute, meridiem } = control.value as TimeParts;
+  const chosen = [hour, minute, meridiem].filter((x) => x !== null).length;
+  return chosen === 0 || chosen === 3 ? null : { incomplete: true };
 }
 
 /** "18:45:00" -> "6:45 PM" for showing a saved time. */
@@ -40,10 +48,4 @@ export function formatTime(value: string | null | undefined): string {
   const [h, m] = value.split(':').map(Number);
   const suffix = h >= 12 ? 'PM' : 'AM';
   return `${h % 12 || 12}:${pad(m)} ${suffix}`;
-}
-
-/** Validator for an optional typed time: empty is fine, anything else must parse. */
-export function timeValidator(control: AbstractControl): ValidationErrors | null {
-  const v = control.value as string | null;
-  return !v || parseTime(v) ? null : { time: true };
 }
