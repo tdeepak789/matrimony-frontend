@@ -3,6 +3,6 @@
 
 export interface VerifyRegistrationRequest {
   emailCode: string;
-  phoneCode: string;
+  phoneCode: (string | null);
   registrationId: string;
 }

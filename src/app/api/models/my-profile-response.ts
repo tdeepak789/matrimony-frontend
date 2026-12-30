@@ -29,6 +29,7 @@ export interface MyProfileResponse {
   nativeTown: (null | NamedRef);
   occupation: (null | NamedRef);
   occupationType: (null | NamedRef);
+  phoneVerified: boolean;
   photoVisibility: PhotoVisibility;
   rasi: (null | NamedRef);
   star: (null | NamedRef);

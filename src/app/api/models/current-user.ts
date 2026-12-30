@@ -5,6 +5,7 @@ export interface CurrentUser {
   email: string;
   id: string;
   phone: string;
+  phoneVerified: boolean;
   profileBasicsCompleted: boolean;
   roles: Array<string>;
 }

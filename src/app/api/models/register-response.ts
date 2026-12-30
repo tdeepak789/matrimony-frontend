@@ -4,5 +4,6 @@
 export interface RegisterResponse {
   emailMasked: string;
   phoneMasked: string;
+  phoneVerificationRequired: boolean;
   registrationId: string;
 }

@@ -18,6 +18,7 @@ import { PhotoManager } from './photo-manager';
 import { PreferencesForm } from './preferences-form';
 import { ShareLinkStore } from '../../core/share-link.store';
 import { ShareProfileService } from '../../shared/share-profile';
+import { PhoneVerify } from '../account/phone-verify';
 import { ShareLinkCard } from './share-link-card';
 
 type Tab = 'details' | 'photos' | 'preferences';
@@ -25,7 +26,7 @@ type Editing = 'none' | 'basics' | 'details';
 
 @Component({
   selector: 'app-my-profile',
-  imports: [RouterLink, MatButtonModule, AboutYouForm, DetailsForm, PhotoManager, PreferencesForm, ShareLinkCard],
+  imports: [RouterLink, MatButtonModule, AboutYouForm, DetailsForm, PhotoManager, PreferencesForm, ShareLinkCard, PhoneVerify],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="page">
@@ -58,6 +59,8 @@ type Editing = 'none' | 'basics' | 'details';
         } @else {
           <div class="banner ok">✅ Your Hindu tradition details are complete. Your profile is visible to matching members.</div>
         }
+
+        @if (!p.phoneVerified) { <app-phone-verify (verified)="reload()" /> }
 
         <div class="auth-card meter">
           <div class="row"><b>Profile completeness</b><b>{{ p.completionPercent }}%</b></div>
@@ -101,7 +104,7 @@ type Editing = 'none' | 'basics' | 'details';
                     <dt>🗣️ Mother tongue</dt><dd>{{ n(p.motherTongue) }}</dd>
                     <dt>📏 Height</dt><dd>{{ p.heightCm ? p.heightCm + ' cm' : '—' }}</dd>
                   </dl>
-                  <p class="muted small">To change your mobile number or date of birth, raise a support request (coming in a later release).</p>
+                  <p class="muted small">To change your date of birth, or a verified mobile number, <a routerLink="/support">raise a support request</a>.</p>
                 </div>
                 <div class="auth-card">
                   <div class="row"><h2>🪔 Tradition</h2><button mat-stroked-button type="button" (click)="edit('details')">✏️ Edit</button></div>

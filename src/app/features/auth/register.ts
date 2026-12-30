@@ -19,7 +19,10 @@ import { DetailsForm } from '../profile/details-form';
 type Step = 'account' | 'verify' | 'about' | 'details';
 const RESEND_SECONDS = 60;
 
-/** Three steps: account details, verify phone and email with one code each, then the basics. */
+/**
+ * Four steps: account details, verify the email with a code (the mobile number is verified later from the profile, unless
+ * the API asks for an SMS code too), then the basics, then tradition and places.
+ */
 @Component({
   selector: 'app-register',
   imports: [ReactiveFormsModule, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, AboutYouForm, DetailsForm],
@@ -73,23 +76,32 @@ const RESEND_SECONDS = 60;
             @if (error()) { <p class="error-banner" role="alert">{{ error() }}</p> }
             <div class="actions">
               <a mat-stroked-button routerLink="/login">Cancel</a>
-              <button mat-flat-button type="submit" [disabled]="busy()">{{ busy() ? 'Sending codes…' : 'Continue' }}</button>
+              <button mat-flat-button type="submit" [disabled]="busy()">{{ busy() ? 'Sending code…' : 'Continue' }}</button>
             </div>
           </form>
         }
         @case ('verify') {
           <form class="auth-card" [formGroup]="verifyForm" (ngSubmit)="verify()" novalidate>
-            <p>
-              We sent a 6-digit code to
-              <strong>{{ phoneMasked() || 'your mobile number' }}</strong> and another to
-              <strong>{{ emailMasked() || 'your email' }}</strong>. Enter both below.
-            </p>
+            @if (phoneRequired()) {
+              <p>
+                We sent a 6-digit code to
+                <strong>{{ phoneMasked() || 'your mobile number' }}</strong> and another to
+                <strong>{{ emailMasked() || 'your email' }}</strong>. Enter both below.
+              </p>
+            } @else {
+              <p>
+                We sent a 6-digit code to <strong>{{ emailMasked() || 'your email' }}</strong>. Enter it below.
+                You can verify your mobile number later from your profile.
+              </p>
+            }
             <div class="form-grid">
-              <mat-form-field appearance="outline">
-                <mat-label>Code from SMS</mat-label>
-                <input matInput formControlName="phoneCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
-                <mat-error>Enter the 6-digit code</mat-error>
-              </mat-form-field>
+              @if (phoneRequired()) {
+                <mat-form-field appearance="outline">
+                  <mat-label>Code from SMS</mat-label>
+                  <input matInput formControlName="phoneCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+                  <mat-error>Enter the 6-digit code</mat-error>
+                </mat-form-field>
+              }
               <mat-form-field appearance="outline">
                 <mat-label>Code from email</mat-label>
                 <input matInput formControlName="emailCode" inputmode="numeric" maxlength="6" />
@@ -97,7 +109,9 @@ const RESEND_SECONDS = 60;
               </mat-form-field>
             </div>
             <p class="links">
-              <button type="button" class="link" (click)="resend('Phone')" [disabled]="cooldown() > 0">Resend SMS code</button>
+              @if (phoneRequired()) {
+                <button type="button" class="link" (click)="resend('Phone')" [disabled]="cooldown() > 0">Resend SMS code</button>
+              }
               <button type="button" class="link" (click)="resend('Email')" [disabled]="cooldown() > 0">Resend email code</button>
               @if (cooldown() > 0) { <span class="muted small">You can ask again in {{ cooldown() }}s</span> }
             </p>
@@ -139,6 +153,7 @@ export class Register implements OnDestroy {
   protected readonly cooldown = signal(0);
   protected readonly phoneMasked = signal('');
   protected readonly emailMasked = signal('');
+  protected readonly phoneRequired = signal(false);
   private registrationId = '';
 
   protected readonly accountForm = this.fb.group({
@@ -148,7 +163,7 @@ export class Register implements OnDestroy {
     createdFor: ['Self' as (typeof CREATED_FOR_OPTIONS)[number]['value'], Validators.required],
   });
   protected readonly verifyForm = this.fb.group({
-    phoneCode: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
+    phoneCode: [''],
     emailCode: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
   });
 
@@ -158,7 +173,7 @@ export class Register implements OnDestroy {
     if (pending) {
       this.registrationId = pending;
       this.step.set('verify');
-      this.snack.open('Please verify your mobile number and email. Tap "Resend" if you need new codes.', 'OK', { duration: 6000 });
+      this.snack.open('Please verify your email. Tap "Resend" if you need a new code.', 'OK', { duration: 6000 });
     }
   }
 
@@ -181,6 +196,9 @@ export class Register implements OnDestroy {
       this.registrationId = res.registrationId;
       this.phoneMasked.set(res.phoneMasked);
       this.emailMasked.set(res.emailMasked);
+      this.phoneRequired.set(res.phoneVerificationRequired);
+      this.verifyForm.controls.phoneCode.setValidators(res.phoneVerificationRequired ? [Validators.required, Validators.pattern(/^\d{6}$/)] : []);
+      this.verifyForm.controls.phoneCode.updateValueAndValidity();
       this.startCooldown();
       this.step.set('verify');
     });
@@ -191,7 +209,11 @@ export class Register implements OnDestroy {
     if (this.verifyForm.invalid || this.busy()) return;
     await this.run(async () => {
       const res = await this.api.invoke(apiV1AuthRegisterVerifyPost, {
-        body: { registrationId: this.registrationId, ...this.verifyForm.getRawValue() },
+        body: {
+          registrationId: this.registrationId,
+          emailCode: this.verifyForm.controls.emailCode.value,
+          phoneCode: this.phoneRequired() ? this.verifyForm.controls.phoneCode.value : null,
+        },
       });
       this.store.apply(res);
       this.step.set('about');

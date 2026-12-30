@@ -858,6 +858,96 @@
         }
       }
     },
+    "/api/v1/me/phone": {
+      "get": {
+        "tags": [
+          "Me"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Me"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePhoneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/phone/send-code": {
+      "post": {
+        "tags": [
+          "Me"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/phone/verify": {
+      "post": {
+        "tags": [
+          "Me"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmPhoneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/profile": {
       "get": {
         "tags": [
@@ -3124,6 +3214,17 @@
           }
         }
       },
+      "ConfirmPhoneRequest": {
+        "required": [
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        }
+      },
       "ContactInfo": {
         "required": [
           "phone",
@@ -3259,6 +3360,7 @@
           "id",
           "email",
           "phone",
+          "phoneVerified",
           "roles",
           "profileBasicsCompleted"
         ],
@@ -3273,6 +3375,9 @@
           },
           "phone": {
             "type": "string"
+          },
+          "phoneVerified": {
+            "type": "boolean"
           },
           "roles": {
             "type": "array",
@@ -4118,7 +4223,8 @@
           "basicsCompleted",
           "missingTradition",
           "visibleToOthers",
-          "completionPercent"
+          "completionPercent",
+          "phoneVerified"
         ],
         "type": "object",
         "properties": {
@@ -4385,6 +4491,9 @@
           "completionPercent": {
             "type": "integer",
             "format": "int32"
+          },
+          "phoneVerified": {
+            "type": "boolean"
           }
         }
       },
@@ -4634,6 +4743,21 @@
             "type": "string"
           },
           "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PhoneStatus": {
+        "required": [
+          "phone",
+          "verified"
+        ],
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string"
+          },
+          "verified": {
             "type": "boolean"
           }
         }
@@ -4964,7 +5088,8 @@
         "required": [
           "registrationId",
           "phoneMasked",
-          "emailMasked"
+          "emailMasked",
+          "phoneVerificationRequired"
         ],
         "type": "object",
         "properties": {
@@ -4977,6 +5102,9 @@
           },
           "emailMasked": {
             "type": "string"
+          },
+          "phoneVerificationRequired": {
+            "type": "boolean"
           }
         }
       },
@@ -5737,6 +5865,17 @@
           }
         }
       },
+      "UpdatePhoneRequest": {
+        "required": [
+          "phone"
+        ],
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string"
+          }
+        }
+      },
       "UpdatePhotoVisibilityRequest": {
         "required": [
           "visibility"
@@ -5904,7 +6043,10 @@
             "format": "uuid"
           },
           "phoneCode": {
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "emailCode": {
             "type": "string"

@@ -19,10 +19,10 @@ import { errorCode, errorMessage, problemOf } from '../../core/problem';
       <h1>Sign in</h1>
       <form class="auth-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <mat-form-field appearance="outline">
-          <mat-label>Mobile number or email</mat-label>
+          <mat-label>Email or verified mobile number</mat-label>
           <input matInput formControlName="identifier" autocomplete="username" inputmode="email" />
           @if (form.controls.identifier.touched && form.controls.identifier.invalid) {
-            <mat-error>Enter your mobile number or email</mat-error>
+            <mat-error>Enter your email or verified mobile number</mat-error>
           }
         </mat-form-field>
 

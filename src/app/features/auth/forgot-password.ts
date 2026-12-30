@@ -21,9 +21,9 @@ import { errorMessage } from '../../core/problem';
 
       @if (step() === 'ask') {
         <form class="auth-card" [formGroup]="askForm" (ngSubmit)="sendCode()" novalidate>
-          <p class="muted">Enter your mobile number or email. We will send a 6-digit code to it.</p>
+          <p class="muted">Enter your email, or your mobile number if you have verified it. We will send a 6-digit code to it.</p>
           <mat-form-field appearance="outline">
-            <mat-label>Mobile number or email</mat-label>
+            <mat-label>Email or verified mobile number</mat-label>
             <input matInput formControlName="identifier" autocomplete="username" />
             @if (askForm.controls.identifier.touched && askForm.controls.identifier.invalid) {
               <mat-error>Required</mat-error>

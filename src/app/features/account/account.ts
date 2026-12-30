@@ -13,10 +13,11 @@ import { AuthStore } from '../../core/auth/auth.store';
 import { errorCode, errorMessage } from '../../core/problem';
 import { ConfirmDialog } from '../../shared/confirm-dialog';
 import { BlockedMembers } from './blocked-members';
+import { PhoneVerify } from './phone-verify';
 
 @Component({
   selector: 'app-account',
-  imports: [RouterLink, ReactiveFormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule, BlockedMembers],
+  imports: [RouterLink, ReactiveFormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule, BlockedMembers, PhoneVerify],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="auth-page wide">
@@ -26,12 +27,13 @@ import { BlockedMembers } from './blocked-members';
       <div class="auth-card">
         <h2>Sign-in details</h2>
         <dl class="kv">
-          <dt>📱 Mobile number</dt><dd>{{ store.user()?.phone }}</dd>
           <dt>✉️ Email</dt><dd>{{ store.user()?.email }}</dd>
         </dl>
-        <p class="muted small">To change your mobile number or date of birth, raise a support request.</p>
+        <p class="muted small">You sign in with your email. A mobile number you have verified also works. To change your date of birth, raise a support request.</p>
         @if (!store.isStaff()) { <p><a routerLink="/plan">⭐ My plan and upgrades</a> · <a routerLink="/support">🛟 Help and support</a></p> }
       </div>
+
+      @if (!store.isStaff()) { <app-phone-verify /> }
 
       <form class="auth-card" [formGroup]="pwForm" (ngSubmit)="changePassword()" novalidate>
         <h2>Change password</h2>

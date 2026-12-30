@@ -75,7 +75,7 @@ import { TicketCategory } from '../../api/models/ticket-category';
         <div class="auth-card">
           <h3>Contact and account</h3>
           <dl class="kv">
-            <dt>📱 Mobile</dt><dd>{{ m.phone }}</dd>
+            <dt>📱 Mobile</dt><dd>{{ m.phone }} ({{ m.profile.phoneVerified ? "verified" : "not verified" }})</dd>
             <dt>✉️ Email</dt><dd>{{ m.email }}</dd>
             <dt>Joined</dt><dd>{{ m.createdAt | date: 'd MMM y' }}</dd>
             <dt>Profile created by</dt><dd>{{ p.createdFor }}</dd>

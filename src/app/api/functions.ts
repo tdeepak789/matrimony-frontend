@@ -65,6 +65,14 @@ export type { ApiV1ReportsPost$Params as ApiV1ReportsPost$Params } from './fn/so
 export { apiV1ReportsPost as apiV1ReportsPost } from './fn/social/api-v-1-reports-post';
 export type { ApiV1MeGet$Params as ApiV1MeGet$Params } from './fn/me/api-v-1-me-get';
 export { apiV1MeGet as apiV1MeGet } from './fn/me/api-v-1-me-get';
+export type { ApiV1MePhoneGet$Params as ApiV1MePhoneGet$Params } from './fn/me/api-v-1-me-phone-get';
+export { apiV1MePhoneGet as apiV1MePhoneGet } from './fn/me/api-v-1-me-phone-get';
+export type { ApiV1MePhonePut$Params as ApiV1MePhonePut$Params } from './fn/me/api-v-1-me-phone-put';
+export { apiV1MePhonePut as apiV1MePhonePut } from './fn/me/api-v-1-me-phone-put';
+export type { ApiV1MePhoneSendCodePost$Params as ApiV1MePhoneSendCodePost$Params } from './fn/me/api-v-1-me-phone-send-code-post';
+export { apiV1MePhoneSendCodePost as apiV1MePhoneSendCodePost } from './fn/me/api-v-1-me-phone-send-code-post';
+export type { ApiV1MePhoneVerifyPost$Params as ApiV1MePhoneVerifyPost$Params } from './fn/me/api-v-1-me-phone-verify-post';
+export { apiV1MePhoneVerifyPost as apiV1MePhoneVerifyPost } from './fn/me/api-v-1-me-phone-verify-post';
 export type { ApiV1MeProfileGet$Params as ApiV1MeProfileGet$Params } from './fn/me/api-v-1-me-profile-get';
 export { apiV1MeProfileGet as apiV1MeProfileGet } from './fn/me/api-v-1-me-profile-get';
 export type { ApiV1MeProfileBasicsPut$Params as ApiV1MeProfileBasicsPut$Params } from './fn/me/api-v-1-me-profile-basics-put';
